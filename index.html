@@ -96,7 +96,7 @@ const t=k=>L[lang][k]||L.en[k]||k,$=s=>document.querySelector(s),esc=s=>String(s
 const yen=n=>"¥"+(Math.round(n*100)/100);
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 function img(p,c){return p.img?`<img src="${esc(imgUrl(p.img))}" alt="" loading="lazy">`:`<div class="ph">${EM[p.cat]||"🍿"}</div>`}
-function head(){document.documentElement.lang=lang==="zh"?"zh-CN":lang;document.title="Fox · "+t("shop");
+function head(){$("#alog").style.display=(S.admin||location.hash==="#admin")?"":"none";document.documentElement.lang=lang==="zh"?"zh-CN":lang;document.title="Fox · "+t("shop");
  $("#lb").textContent=L[lang].f+" "+L[lang].n+" ▾";
  $("#lm").innerHTML=Object.keys(L).map(k=>`<button data-l="${k}" class="${k===lang?"sel":""}"><span>${L[k].f}</span>${L[k].n}</button>`).join("");
  $("#cats").innerHTML=S.view==="shop"?["all",...CATS].map(c=>`<button class="chip ${S.cat===c?"on":""}" data-c="${c}">${c==="all"?"":(EM[c]+" ")}${t(c)}</button>`).join(""):"";
@@ -162,7 +162,8 @@ document.addEventListener("change",async ev=>{const e=ev.target;if(e.id==="fg"||
  if(!sb){S.msg="Demo mode: data is stored only in this browser. Add Supabase keys in index.html (see README)."}
  S.db.collection("products").onSnapshot(s=>{S.prods=s.docs.map(d=>({id:d.id,...d.data()}));if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()});
  if(S.admin)S.db.collection("orders").onSnapshot(s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==="orders"&&!/SELECT/.test((document.activeElement||{}).tagName||""))render()});
- render()})();
+ render();if(location.hash==="#admin"&&!S.admin)setTimeout(adminLogin,400)})();
+window.addEventListener("hashchange",()=>location.reload());
 </script>
 </body>
 </html>
