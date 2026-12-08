@@ -67,7 +67,7 @@ img.pv{width:120px;height:120px;border-radius:14px;object-fit:cover;display:bloc
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ===== SETUP: paste your Supabase keys here (see README). Empty = demo mode (this browser only) ===== */
-const CFG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",DEMO_ADMIN_PASSWORD:"fox",NTFY_TOPIC:""};
+const CFG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",DEMO_ADMIN_PASSWORD:"fox",NTFY_TOPIC:"fox-store-k8x2m9qz47"};
 const sb=(CFG.SUPABASE_URL&&window.supabase)?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
 const LSr=k=>{try{return JSON.parse(localStorage.getItem("fox_"+k)||"{}")}catch(e){return{}}},LSw=(k,m)=>localStorage.setItem("fox_"+k,JSON.stringify(m));
 const imgUrl=id=>!id?"":id.startsWith("data:")?id:sb.storage.from("photos").getPublicUrl(id).data.publicUrl;
@@ -167,4 +167,3 @@ window.addEventListener("hashchange",()=>location.reload());
 </script>
 </body>
 </html>
-NTFY_TOPIC:"fox-store-k8x2m9qz47".
