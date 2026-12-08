@@ -67,7 +67,7 @@ img.pv{width:120px;height:120px;border-radius:14px;object-fit:cover;display:bloc
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ===== SETUP: paste your Supabase keys here (see README). Empty = demo mode (this browser only) ===== */
-const CFG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",DEMO_ADMIN_PASSWORD:"fox"};
+const CFG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",DEMO_ADMIN_PASSWORD:"fox",NTFY_TOPIC:""};
 const sb=(CFG.SUPABASE_URL&&window.supabase)?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
 const LSr=k=>{try{return JSON.parse(localStorage.getItem("fox_"+k)||"{}")}catch(e){return{}}},LSw=(k,m)=>localStorage.setItem("fox_"+k,JSON.stringify(m));
 const imgUrl=id=>!id?"":id.startsWith("data:")?id:sb.storage.from("photos").getPublicUrl(id).data.publicUrl;
@@ -148,7 +148,7 @@ document.addEventListener("click",async ev=>{const e=ev.target.closest("button,.
  else if(d.p){S.room=($("#room")||{}).value||S.room;S.pay=d.p;render()}
  else if(e.id==="place"){S.room=$("#room").value.trim();if(!S.room)return toast(t("needRoom"));if(!S.pay)return toast(t("needPay"));if(!S.db)return toast(t("login"));
   const ids=Object.keys(S.cart).filter(i=>S.prods.find(p=>p.id===i)),items=ids.map(i=>{const p=S.prods.find(x=>x.id===i);return{id:i,name:p.name,price:p.price,qty:S.cart[i]}}),total=items.reduce((a,i)=>a+i.price*i.qty,0),id="o"+Date.now()+Math.floor(Math.random()*1e3),o={no:String(Date.now()).slice(-6),room:S.room,items,total,at:Date.now(),status:"new",pay:"unpaid",method:S.pay};
-  try{await S.db.doc("orders/"+id).set(o);S.ok=o;S.cart={};S.room="";S.pay="";render()}catch(x){toast(t("login"))}}
+  try{await S.db.doc("orders/"+id).set(o);if(CFG.NTFY_TOPIC)fetch("https://ntfy.sh/"+encodeURIComponent(CFG.NTFY_TOPIC),{method:"POST",body:"Fox #"+o.no+"\nRoom / 房间: "+o.room+"\n"+o.items.map(i=>i.name+" x"+i.qty).join(", ")+"\n"+yen(o.total)}).catch(()=>{});S.ok=o;S.cart={};S.room="";S.pay="";render()}catch(x){toast(t("login"))}}
  else if(d.up){document.getElementById(d.up==="g"?"fg":"fc").click()}
  else if(d.ed){S.edit={...S.prods.find(p=>p.id===d.ed)};render();scrollTo(0,0)}
  else if(d.del){if(confirm(t("confirmDel"))){try{await S.db.doc("products/"+d.del).delete()}catch(x){toast("⚠")}}}
