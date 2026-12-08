@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Fox 宿舍小卖部</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0d0d0d;--card:#1a1a1a;--line:#2a2a2a;--or:#ff7a1a;--or2:#ff9d4d;--tx:#fff;--mut:#9a9a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(13,13,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:1100px;margin:auto}
+.logo{font-weight:800;font-size:24px;letter-spacing:1px}.logo b{color:var(--or)}
+.sp{flex:1}
+.lang{position:relative}.lang>button,.ib{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
+.menu{position:absolute;right:0;top:110%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;display:none;min-width:170px;animation:pop .18s}
+.menu.on{display:block}.menu button{display:flex;gap:8px;width:100%;background:none;border:0;padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left}
+.menu button:hover,.menu button.sel{background:#2a1a0d}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+nav{display:flex;gap:8px;padding:0 14px 10px;max-width:1100px;margin:auto;overflow-x:auto}
+.chip{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;transition:.2s}
+.chip.on{background:var(--or);border-color:var(--or);color:#111;font-weight:700}
+main{max-width:1100px;margin:auto;padding:14px 14px 100px}
+.hero{background:linear-gradient(120deg,#ff7a1a,#c44a00);border-radius:22px;padding:22px;margin-bottom:16px;color:#111}
+.hero h1{margin:0 0 4px;font-size:26px}.hero p{margin:0;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:pop .3s;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#222}
+.ph{display:grid;place-items:center;font-size:48px}
+.cb{padding:10px 12px 12px}.cb h3{margin:0;font-size:15px}.cb p{margin:2px 0 8px;color:var(--mut);font-size:12px;min-height:16px}
+.pr{color:var(--or);font-weight:800;font-size:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btn{background:var(--or);color:#111;border:0;border-radius:14px;padding:9px 14px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.96)}.btn:disabled{background:#444;color:#888;cursor:not-allowed}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--line)}.btn.r{background:#3a1515;color:#ff6b6b}
+.tab{position:fixed;left:0;right:0;bottom:0;background:#111;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+.tab button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.tab button span{font-size:20px}.tab button.on{color:var(--or)}
+.badge{position:absolute;top:-4px;right:-8px;background:var(--or);color:#111;border-radius:10px;font-size:11px;padding:0 6px;font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.in{width:100%;background:#111;border:1px solid var(--line);border-radius:12px;padding:11px;margin:4px 0 10px}
+.in:focus{outline:2px solid var(--or)}
+label{font-size:13px;color:var(--mut)}
+.ci{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci img{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.q{display:flex;align-items:center;gap:8px}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#111;cursor:pointer}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.pc{border:2px solid var(--line);border-radius:18px;padding:16px 8px;text-align:center;cursor:pointer;background:#111;transition:.2s}
+.pc.on{transform:scale(1.03)}.pc.ali.on{border-color:#1677ff;background:#0b1a33}.pc.wx.on{border-color:#07c160;background:#08231a}
+.pc i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;margin:0 auto 6px;font-style:normal;font-weight:800;font-size:22px}
+.ali i{background:#1677ff}.wx i{background:#07c160}
+.st{display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;background:#2a1a0d;color:var(--or)}
+.note{background:#2a1a0d;border:1px solid #5a3510;border-radius:14px;padding:10px 12px;font-size:13px;color:var(--or2);margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.stats b{display:block;font-size:20px;color:var(--or)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--or);color:#111;padding:10px 18px;border-radius:20px;font-weight:700;z-index:9;animation:pop .2s}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+img.pv{width:120px;height:120px;border-radius:14px;object-fit:cover;display:block;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">🦊 F<b>O</b>X</div><div class="sp"></div><button class="ib" id="alog">🔒</button><div class="lang"><button id="lb"></button><div class="menu" id="lm"></div></div></div><nav id="cats"></nav></header>
+<main id="app"></main>
+<div class="tab" id="tab"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== SETUP: paste your Supabase keys here (see README). Empty = demo mode (this browser only) ===== */
+const CFG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",DEMO_ADMIN_PASSWORD:"fox"};
+const sb=(CFG.SUPABASE_URL&&window.supabase)?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const LSr=k=>{try{return JSON.parse(localStorage.getItem("fox_"+k)||"{}")}catch(e){return{}}},LSw=(k,m)=>localStorage.setItem("fox_"+k,JSON.stringify(m));
+const imgUrl=id=>!id?"":id.startsWith("data:")?id:sb.storage.from("photos").getPublicUrl(id).data.publicUrl;
+function mkDb(){const T=p=>p.split("/")[0],I=p=>p.split("/")[1];
+ const doc=p=>({
+  async set(d){if(sb){const{error}=await sb.from(T(p)).upsert({id:I(p),data:d});if(error)throw error}else{const m=LSr(T(p));m[I(p)]=d;LSw(T(p),m)}},
+  async update(d){if(sb){const{data}=await sb.from(T(p)).select("data").eq("id",I(p)).single();await doc(p).set({...(data&&data.data||{}),...d})}else{const m=LSr(T(p));m[I(p)]={...m[I(p)],...d};LSw(T(p),m)}},
+  async delete(){if(sb){const{error}=await sb.from(T(p)).delete().eq("id",I(p));if(error)throw error}else{const m=LSr(T(p));delete m[I(p)];LSw(T(p),m)}}});
+ return{doc,collection:n=>({onSnapshot(cb){let last="";const load=async()=>{let rows;if(sb){const{data}=await sb.from(n).select("id,data");rows=data||[]}else rows=Object.entries(LSr(n)).map(([id,data])=>({id,data}));const j=JSON.stringify(rows);if(j!==last){last=j;cb({docs:rows.map(r=>({id:r.id,data:()=>r.data}))})}};load();setInterval(load,sb?4000:1500)}})}}
+const _assets={async upload(b){if(sb){const n=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";const{error}=await sb.storage.from("photos").upload(n,b,{contentType:"image/jpeg"});if(error)throw error;return{id:n}}
+ return new Promise(r=>{const f=new FileReader();f.onload=()=>r({id:f.result});f.readAsDataURL(b)})}};
+const claude={async use(n){if(n==="db")return mkDb();if(n==="assets")return S.admin?_assets:null;if(n==="user")return{isOwner:async()=>sb?!!(await sb.auth.getSession()).data.session:sessionStorage.getItem("fox_admin")==="1"};return null}};
+async function adminLogin(){if(S.admin){if(sb)await sb.auth.signOut();sessionStorage.removeItem("fox_admin");location.reload();return}
+ if(sb){const email=prompt("Email");if(!email)return;const password=prompt("Password");if(!password)return;const{error}=await sb.auth.signInWithPassword({email,password});if(error)return toast("⚠ "+error.message);location.reload()}
+ else if(prompt("Admin password")===CFG.DEMO_ADMIN_PASSWORD){sessionStorage.setItem("fox_admin","1");location.reload()}else toast("⚠")}
+const L={
+zh:{n:"中文",f:"🇨🇳",shop:"商店",cart:"购物车",orders:"订单",admin:"管理",all:"全部",drinks:"饮料",chips:"薯片",noodles:"方便面",candy:"糖果巧克力",biscuits:"饼干",other:"其他零食",hero:"Fox 宿舍小卖部",sub:"零食饮料，送到宿舍门口",add:"加入购物车",out:"售罄",stock:"库存",room:"房间号",roomph:"例如：412",total:"合计",pay:"支付方式",ali:"支付宝",wx:"微信支付",place:"提交订单",empty:"暂无商品",cartEmpty:"购物车是空的",needRoom:"请输入房间号",needPay:"请选择支付方式",done:"订单已创建，编号",unpaid:"待支付",payst:"支付状态",payNote:"在线支付网关尚未接入，订单已保存为“待支付”，在收到支付平台验证通知前不会标记为已付款。",login:"无法连接数据库，请稍后重试",new:"新订单",preparing:"备货中",ready:"待配送",delivered:"已送达",cancelled:"已取消",name:"商品名称",desc:"描述",price:"价格 (¥)",qty:"库存数量",cat:"分类",gallery:"相册选图",camera:"拍照",save:"保存",edit:"编辑",del:"删除",saved:"已保存",no:"订单号",time:"时间",rev:"总收入",cnt:"订单数",top:"热销商品",noAdmin:"仅管理员可访问",items:"件",confirmDel:"确定删除？",uploading:"上传中…",pending:"待支付订单"},
+en:{n:"English",f:"🇬🇧",shop:"Shop",cart:"Cart",orders:"Orders",admin:"Admin",all:"All",drinks:"Drinks",chips:"Chips",noodles:"Instant noodles",candy:"Candy & chocolate",biscuits:"Biscuits & cookies",other:"Other snacks",hero:"Fox Dorm Store",sub:"Snacks and drinks delivered to your door",add:"Add to cart",out:"Sold out",stock:"Stock",room:"Room number",roomph:"e.g. 412",total:"Total",pay:"Payment method",ali:"Alipay",wx:"WeChat Pay",place:"Place order",empty:"No products yet",cartEmpty:"Your cart is empty",needRoom:"Enter your room number",needPay:"Choose a payment method",done:"Order created, no.",unpaid:"Awaiting payment",payst:"Payment status",payNote:"The online payment gateway is not connected yet. The order is saved as awaiting payment and will not be marked paid until verified confirmation arrives from the provider.",login:"Cannot reach the database, try again later",new:"New",preparing:"Preparing",ready:"Ready for delivery",delivered:"Delivered",cancelled:"Cancelled",name:"Product name",desc:"Description",price:"Price (¥)",qty:"Stock quantity",cat:"Category",gallery:"Gallery",camera:"Camera",save:"Save",edit:"Edit",del:"Delete",saved:"Saved",no:"Order no.",time:"Time",rev:"Total revenue",cnt:"Orders",top:"Best sellers",noAdmin:"Admins only",items:"pcs",confirmDel:"Delete?",uploading:"Uploading…",pending:"Unpaid orders"},
+ru:{n:"Русский",f:"🇷🇺",shop:"Магазин",cart:"Корзина",orders:"Заказы",admin:"Админ",all:"Все",drinks:"Напитки",chips:"Чипсы",noodles:"Лапша",candy:"Конфеты и шоколад",biscuits:"Печенье",other:"Другие снеки",hero:"Fox — магазин в общежитии",sub:"Снеки и напитки прямо к двери",add:"В корзину",out:"Нет в наличии",stock:"Остаток",room:"Номер комнаты",roomph:"напр. 412",total:"Итого",pay:"Способ оплаты",ali:"Alipay",wx:"WeChat Pay",place:"Оформить заказ",empty:"Товаров пока нет",cartEmpty:"Корзина пуста",needRoom:"Введите номер комнаты",needPay:"Выберите способ оплаты",done:"Заказ создан, №",unpaid:"Ожидает оплаты",payst:"Статус оплаты",payNote:"Платёжный шлюз ещё не подключён. Заказ сохранён как неоплаченный и не будет отмечен оплаченным до подтверждения от платёжной системы.",login:"Нет связи с базой, попробуйте позже",new:"Новый",preparing:"Готовится",ready:"Готов к доставке",delivered:"Доставлен",cancelled:"Отменён",name:"Название",desc:"Описание",price:"Цена (¥)",qty:"Количество",cat:"Категория",gallery:"Галерея",camera:"Камера",save:"Сохранить",edit:"Изменить",del:"Удалить",saved:"Сохранено",no:"Заказ №",time:"Время",rev:"Выручка",cnt:"Заказов",top:"Хиты продаж",noAdmin:"Только для админа",items:"шт.",confirmDel:"Удалить?",uploading:"Загрузка…",pending:"Неоплаченные"},
+tr:{n:"Türkçe",f:"🇹🇷",shop:"Mağaza",cart:"Sepet",orders:"Siparişler",admin:"Yönetim",all:"Tümü",drinks:"İçecekler",chips:"Cips",noodles:"Hazır noodle",candy:"Şeker ve çikolata",biscuits:"Bisküvi",other:"Diğer atıştırmalıklar",hero:"Fox Yurt Mağazası",sub:"Atıştırmalık ve içecekler kapınızda",add:"Sepete ekle",out:"Tükendi",stock:"Stok",room:"Oda numarası",roomph:"örn. 412",total:"Toplam",pay:"Ödeme yöntemi",ali:"Alipay",wx:"WeChat Pay",place:"Sipariş ver",empty:"Henüz ürün yok",cartEmpty:"Sepetiniz boş",needRoom:"Oda numarasını girin",needPay:"Ödeme yöntemi seçin",done:"Sipariş oluşturuldu, no.",unpaid:"Ödeme bekleniyor",payst:"Ödeme durumu",payNote:"Çevrimiçi ödeme ağ geçidi henüz bağlı değil. Sipariş ödenmemiş olarak kaydedildi; sağlayıcıdan doğrulama gelmeden ödendi sayılmaz.",login:"Veritabanına ulaşılamıyor",new:"Yeni",preparing:"Hazırlanıyor",ready:"Teslime hazır",delivered:"Teslim edildi",cancelled:"İptal",name:"Ürün adı",desc:"Açıklama",price:"Fiyat (¥)",qty:"Stok adedi",cat:"Kategori",gallery:"Galeri",camera:"Kamera",save:"Kaydet",edit:"Düzenle",del:"Sil",saved:"Kaydedildi",no:"Sipariş no.",time:"Zaman",rev:"Toplam gelir",cnt:"Sipariş",top:"Çok satanlar",noAdmin:"Yalnızca yönetici",items:"adet",confirmDel:"Silinsin mi?",uploading:"Yükleniyor…",pending:"Ödenmemiş"},
+tk:{n:"Türkmençe",f:"🇹🇲",shop:"Dükan",cart:"Sebet",orders:"Sargytlar",admin:"Dolandyryş",all:"Hemmesi",drinks:"Içgiler",chips:"Çips",noodles:"Çalt nahar lapşa",candy:"Süýji we şokolad",biscuits:"Piroženo",other:"Başga iýmitler",hero:"Fox ýataghana dükany",sub:"Iýmit we içgiler gapyňyza çenli",add:"Sebede goş",out:"Gutardy",stock:"Galyndy",room:"Otag belgisi",roomph:"mysal: 412",total:"Jemi",pay:"Töleg usuly",ali:"Alipay",wx:"WeChat Pay",place:"Sargyt et",empty:"Entek haryt ýok",cartEmpty:"Sebet boş",needRoom:"Otag belgisini giriziň",needPay:"Töleg usulyny saýlaň",done:"Sargyt döredildi, №",unpaid:"Töleg garaşylýar",payst:"Töleg ýagdaýy",payNote:"Onlaýn töleg ulgamy entek birikdirilmedi. Sargyt tölenmedik hökmünde saklandy we tassyklama gelmänkä tölendi diýlip bellenmez.",login:"Maglumat bazasyna baglanyp bolmady",new:"Täze",preparing:"Taýýarlanýar",ready:"Eltmäge taýyn",delivered:"Eltildi",cancelled:"Ýatyryldy",name:"Harydyň ady",desc:"Beýany",price:"Bahasy (¥)",qty:"Galyndy sany",cat:"Kategoriýa",gallery:"Galereýa",camera:"Kamera",save:"Ýatda sakla",edit:"Üýtget",del:"Poz",saved:"Saklandy",no:"Sargyt №",time:"Wagty",rev:"Jemi girdeji",cnt:"Sargyt",top:"Iň köp satylýan",noAdmin:"Diňe admin üçin",items:"sany",confirmDel:"Pozulsynmy?",uploading:"Ýüklenýär…",pending:"Tölenmedik"}};
+const CATS=["drinks","chips","noodles","candy","biscuits","other"],EM={drinks:"🥤",chips:"🍟",noodles:"🍜",candy:"🍫",biscuits:"🍪",other:"🍿"},ST=["new","preparing","ready","delivered","cancelled"];
+let lang="zh";try{lang=localStorage.getItem("fox_lang")||"zh"}catch(e){}if(!L[lang])lang="zh";
+let S={view:"shop",cat:"all",prods:[],orders:[],cart:{},admin:false,db:null,room:"",pay:"",edit:null,ok:null,msg:""};
+const t=k=>L[lang][k]||L.en[k]||k,$=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen=n=>"¥"+(Math.round(n*100)/100);
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function img(p,c){return p.img?`<img src="${esc(imgUrl(p.img))}" alt="" loading="lazy">`:`<div class="ph">${EM[p.cat]||"🍿"}</div>`}
+function head(){$("#alog").style.display=(S.admin||location.hash==="#admin")?"":"none";document.documentElement.lang=lang==="zh"?"zh-CN":lang;document.title="Fox · "+t("shop");
+ $("#lb").textContent=L[lang].f+" "+L[lang].n+" ▾";
+ $("#lm").innerHTML=Object.keys(L).map(k=>`<button data-l="${k}" class="${k===lang?"sel":""}"><span>${L[k].f}</span>${L[k].n}</button>`).join("");
+ $("#cats").innerHTML=S.view==="shop"?["all",...CATS].map(c=>`<button class="chip ${S.cat===c?"on":""}" data-c="${c}">${c==="all"?"":(EM[c]+" ")}${t(c)}</button>`).join(""):"";
+ const n=Object.values(S.cart).reduce((a,b)=>a+b,0);
+ const tabs=[["shop","🏠",t("shop")],["cart","🛒",t("cart")]];if(S.admin)tabs.push(["orders","📋",t("orders")],["admin","⚙️",t("admin")]);
+ $("#tab").innerHTML=tabs.map(([v,i,l])=>`<button data-v="${v}" class="${S.view===v?"on":""}"><span>${i}</span>${l}${v==="cart"&&n?`<em class="badge">${n}</em>`:""}</button>`).join("")}
+function shop(){const ps=S.prods.filter(p=>S.cat==="all"||p.cat===S.cat);
+ return `<div class="hero"><h1>🦊 ${t("hero")}</h1><p>${t("sub")}</p></div>`+(S.msg?`<div class="note">${esc(S.msg)}</div>`:"")+
+ (ps.length?`<div class="grid">${ps.map(p=>`<div class="card">${img(p)}<div class="cb"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="pr">${yen(p.price)}</span><small style="color:var(--mut)">${t("stock")} ${p.stock}</small></div><button class="btn" style="width:100%;margin-top:8px" data-add="${p.id}" ${p.stock<=(S.cart[p.id]||0)?"disabled":""}>${p.stock>0?t("add"):t("out")}</button></div></div>`).join("")}</div>`:`<div class="empty">${t("empty")}</div>`)}
+function cartV(){const ids=Object.keys(S.cart).filter(i=>S.prods.find(p=>p.id===i));
+ if(S.ok)return `<div class="box"><h2>✅ ${t("done")} ${esc(S.ok.no)}</h2><p>${t("room")}: <b>${esc(S.ok.room)}</b> · ${t("total")}: <b class="pr">${yen(S.ok.total)}</b></p><p>${t("payst")}: <span class="st">${t("unpaid")}</span></p><div class="note">${t("payNote")}</div><button class="btn" data-v="shop">${t("shop")}</button></div>`;
+ if(!ids.length)return `<div class="empty">🛒<br>${t("cartEmpty")}</div>`;
+ const tot=ids.reduce((a,i)=>a+S.prods.find(p=>p.id===i).price*S.cart[i],0);
+ return `<div class="box">${ids.map(i=>{const p=S.prods.find(x=>x.id===i);return `<div class="ci">${p.img?`<img src="${esc(imgUrl(p.img))}" alt="">`:`<span style="font-size:36px">${EM[p.cat]}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><div class="pr" style="font-size:15px">${yen(p.price)}</div></div><div class="q"><button data-q="${i}" data-d="-1">−</button>${S.cart[i]}<button data-q="${i}" data-d="1">+</button></div><button class="btn r" data-rm="${i}">✕</button></div>`}).join("")}</div>
+ <div class="box"><label>${t("room")} *</label><input class="in" id="room" inputmode="numeric" maxlength="10" placeholder="${t("roomph")}" value="${esc(S.room)}">
+ <label>${t("pay")} *</label><div class="pay"><div class="pc ali ${S.pay==="alipay"?"on":""}" data-p="alipay"><i>支</i><b>${t("ali")}</b></div><div class="pc wx ${S.pay==="wechat"?"on":""}" data-p="wechat"><i>微</i><b>${t("wx")}</b></div></div>
+ <div class="row"><span>${t("total")}</span><span class="pr" style="font-size:26px">${yen(tot)}</span></div>
+ <div class="row" style="margin:6px 0"><small>${t("payst")}</small><span class="st">${t("unpaid")}</span></div>
+ <div class="note">${t("payNote")}</div><button class="btn" id="place" style="width:100%;padding:14px">${t("place")}</button></div>`}
+function adminV(){const e=S.edit||{};
+ const rows=S.prods.map(p=>`<div class="ci">${p.img?`<img src="${esc(imgUrl(p.img))}" alt="">`:`<span style="font-size:36px">${EM[p.cat]}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><br><small>${t(p.cat)} · ${yen(p.price)} · ${t("stock")} ${p.stock}</small></div><button class="btn g" data-ed="${p.id}">${t("edit")}</button><button class="btn r" data-del="${p.id}">✕</button></div>`).join("");
+ return `<div class="box"><h3 style="margin-top:0">${e.id?t("edit"):"+"}</h3>${e.img?`<img class="pv" src="${esc(imgUrl(e.img))}" alt="">`:""}
+ <div class="row" style="justify-content:flex-start;margin-bottom:10px"><button class="btn g" data-up="g">🖼 ${t("gallery")}</button><button class="btn g" data-up="c">📷 ${t("camera")}</button></div>
+ <input type="file" id="fg" accept="image/*" hidden><input type="file" id="fc" accept="image/*" capture="environment" hidden>
+ <label>${t("name")}</label><input class="in" id="pn" value="${esc(e.name)}"><label>${t("desc")}</label><textarea class="in" id="pd" rows="2">${esc(e.desc)}</textarea>
+ <div class="row"><div style="flex:1"><label>${t("price")}</label><input class="in" id="pp" type="number" step="0.1" min="0" value="${e.price??""}"></div><div style="flex:1"><label>${t("qty")}</label><input class="in" id="ps" type="number" min="0" value="${e.stock??""}"></div></div>
+ <label>${t("cat")}</label><select class="in" id="pc">${CATS.map(c=>`<option value="${c}" ${e.cat===c?"selected":""}>${t(c)}</option>`).join("")}</select>
+ <button class="btn" id="psave" style="width:100%">${t("save")}</button></div><div class="box">${rows||`<div class="empty">${t("empty")}</div>`}</div>`}
+function ordersV(){const os=[...S.orders].sort((a,b)=>b.at-a.at),live=os.filter(o=>o.status!=="cancelled"),rev=live.reduce((a,o)=>a+o.total,0),cnt={};
+ live.forEach(o=>o.items.forEach(i=>cnt[i.name]=(cnt[i.name]||0)+i.qty));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return `<div class="stats"><div><b>${yen(rev)}</b>${t("rev")}</div><div><b>${live.length}</b>${t("cnt")}</div><div><b>${os.filter(o=>o.pay!=="paid").length}</b>${t("pending")}</div></div>
+ ${top.length?`<div class="box"><b>${t("top")}</b>${top.map(([n,q])=>`<div class="row"><span>${esc(n)}</span><b>${q}</b></div>`).join("")}</div>`:""}
+ ${os.map(o=>`<div class="box"><div class="row"><b>#${esc(o.no)}</b><span class="pr">${yen(o.total)}</span></div><div>${t("room")}: <b style="font-size:20px;color:var(--or)">${esc(o.room)}</b></div><small style="color:var(--mut)">${new Date(o.at).toLocaleString()} · ${o.method==="alipay"?t("ali"):t("wx")} · <span class="st">${o.pay==="paid"?"PAID":t("unpaid")}</span></small>
+ <div style="margin:8px 0">${o.items.map(i=>`<div class="row"><span>${esc(i.name)} × ${i.qty}</span><span>${yen(i.price*i.qty)}</span></div>`).join("")}</div>
+ <select class="in" data-os="${o.id}">${ST.map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${t(s)}</option>`).join("")}</select></div>`).join("")||`<div class="empty">${t("empty")}</div>`}`}
+function render(){head();const v=S.view;if(!S.admin&&(v==="admin"||v==="orders"))S.view="shop";
+ $("#app").innerHTML=S.view==="shop"?shop():S.view==="cart"?cartV():S.view==="admin"?adminV():ordersV()}
+async function shrink(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const m=900,k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(b=>r(b||f),"image/jpeg",.82)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)})}
+async function upload(f){try{const a=await claude.use("assets");if(!a)return toast(t("noAdmin"));toast(t("uploading"));const r=await a.upload(await shrink(f));S.edit={...(S.edit||{}),...read(),img:r.id};render()}catch(e){toast("⚠ "+(e.message||e))}}
+function read(){const g=i=>document.getElementById(i);return g("pn")?{name:g("pn").value,desc:g("pd").value,price:parseFloat(g("pp").value)||0,stock:parseInt(g("ps").value)||0,cat:g("pc").value}:{}}
+document.addEventListener("click",async ev=>{const e=ev.target.closest("button,.pc");if(!e)return;const d=e.dataset;
+ if(e.id==="alog"){await adminLogin();return}
+ if(e.id==="lb"){$("#lm").classList.toggle("on");return}else if(!e.closest(".lang"))$("#lm").classList.remove("on");
+ if(d.l){lang=d.l;try{localStorage.setItem("fox_lang",lang)}catch(x){}$("#lm").classList.remove("on");render()}
+ else if(d.c){S.cat=d.c;render()}else if(d.v){S.view=d.v;if(d.v!=="cart")S.ok=null;render()}
+ else if(d.add){S.cart[d.add]=(S.cart[d.add]||0)+1;render();toast("✓ "+t("add"))}
+ else if(d.q){const n=(S.cart[d.q]||0)+Number(d.d),p=S.prods.find(x=>x.id===d.q);if(n<=0)delete S.cart[d.q];else if(n<=p.stock)S.cart[d.q]=n;render()}
+ else if(d.rm){delete S.cart[d.rm];render()}
+ else if(d.p){S.room=($("#room")||{}).value||S.room;S.pay=d.p;render()}
+ else if(e.id==="place"){S.room=$("#room").value.trim();if(!S.room)return toast(t("needRoom"));if(!S.pay)return toast(t("needPay"));if(!S.db)return toast(t("login"));
+  const ids=Object.keys(S.cart).filter(i=>S.prods.find(p=>p.id===i)),items=ids.map(i=>{const p=S.prods.find(x=>x.id===i);return{id:i,name:p.name,price:p.price,qty:S.cart[i]}}),total=items.reduce((a,i)=>a+i.price*i.qty,0),id="o"+Date.now()+Math.floor(Math.random()*1e3),o={no:String(Date.now()).slice(-6),room:S.room,items,total,at:Date.now(),status:"new",pay:"unpaid",method:S.pay};
+  try{await S.db.doc("orders/"+id).set(o);S.ok=o;S.cart={};S.room="";S.pay="";render()}catch(x){toast(t("login"))}}
+ else if(d.up){document.getElementById(d.up==="g"?"fg":"fc").click()}
+ else if(d.ed){S.edit={...S.prods.find(p=>p.id===d.ed)};render();scrollTo(0,0)}
+ else if(d.del){if(confirm(t("confirmDel"))){try{await S.db.doc("products/"+d.del).delete()}catch(x){toast("⚠")}}}
+ else if(e.id==="psave"){const v={...(S.edit||{}),...read()};if(!v.name)return;const id=v.id||"p"+Date.now();delete v.id;try{await S.db.doc("products/"+id).set(v);S.edit=null;toast(t("saved"));render()}catch(x){toast("⚠ "+(x.message||x))}}
+});
+document.addEventListener("change",async ev=>{const e=ev.target;if(e.id==="fg"||e.id==="fc"){if(e.files[0])upload(e.files[0]);e.value=""}
+ if(e.dataset.os){try{await S.db.doc("orders/"+e.dataset.os).update({status:e.value})}catch(x){toast("⚠")}}});
+(async function init(){render();
+ try{const u=await claude.use("user");S.admin=!!(u&&await u.isOwner());}catch(e){}
+ try{S.db=await claude.use("db")}catch(e){}
+ if(!sb){S.msg="Demo mode: data is stored only in this browser. Add Supabase keys in index.html (see README)."}
+ S.db.collection("products").onSnapshot(s=>{S.prods=s.docs.map(d=>({id:d.id,...d.data()}));if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()});
+ if(S.admin)S.db.collection("orders").onSnapshot(s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==="orders"&&!/SELECT/.test((document.activeElement||{}).tagName||""))render()});
+ render();if(location.hash==="#admin"&&!S.admin)setTimeout(adminLogin,400)})();
+window.addEventListener("hashchange",()=>location.reload());
+</script>
+</body>
+</html>
