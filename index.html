@@ -1,169 +1,1022 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0c">
 <title>Fox 宿舍小卖部</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#0d0d0d;--card:#1a1a1a;--line:#2a2a2a;--or:#ff7a1a;--or2:#ff9d4d;--tx:#fff;--mut:#9a9a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0c0c0c;--card:#171717;--g:#ff7a1a;--gd:#ff9a3d;--gs:#2a1c10;--o:#ffa04a;--os:#2a1c10;--ink:#f3f3f3;--mut:#9b9b9b;--line:#2b2b2b;--r:20px;
+ font-family:"PingFang SC","Microsoft YaHei","HarmonyOS Sans SC",MiSans,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(13,13,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:1100px;margin:auto}
-.logo{font-weight:800;font-size:24px;letter-spacing:1px}.logo b{color:var(--or)}
+select option{background:#171717;color:#f3f3f3}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #8fdcae;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(12,12,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.3px;color:var(--gd);cursor:pointer}
+.brand i{font-style:normal;font-size:26px}
+.brand small{font-weight:600;font-size:13px;color:var(--o);margin-left:2px}
 .sp{flex:1}
-.lang{position:relative}.lang>button,.ib{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
-.menu{position:absolute;right:0;top:110%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;display:none;min-width:170px;animation:pop .18s}
-.menu.on{display:block}.menu button{display:flex;gap:8px;width:100%;background:none;border:0;padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left}
-.menu button:hover,.menu button.sel{background:#2a1a0d}
-@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-nav{display:flex;gap:8px;padding:0 14px 10px;max-width:1100px;margin:auto;overflow-x:auto}
-.chip{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;transition:.2s}
-.chip.on{background:var(--or);border-color:var(--or);color:#111;font-weight:700}
-main{max-width:1100px;margin:auto;padding:14px 14px 100px}
-.hero{background:linear-gradient(120deg,#ff7a1a,#c44a00);border-radius:22px;padding:22px;margin-bottom:16px;color:#111}
-.hero h1{margin:0 0 4px;font-size:26px}.hero p{margin:0;opacity:.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:pop .3s;transition:transform .2s}
-.card:hover{transform:translateY(-3px)}
-.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#222}
-.ph{display:grid;place-items:center;font-size:48px}
-.cb{padding:10px 12px 12px}.cb h3{margin:0;font-size:15px}.cb p{margin:2px 0 8px;color:var(--mut);font-size:12px;min-height:16px}
-.pr{color:var(--or);font-weight:800;font-size:18px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.btn{background:var(--or);color:#111;border:0;border-radius:14px;padding:9px 14px;font-weight:700;cursor:pointer;transition:.15s}
-.btn:active{transform:scale(.96)}.btn:disabled{background:#444;color:#888;cursor:not-allowed}
-.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--line)}.btn.r{background:#3a1515;color:#ff6b6b}
-.tab{position:fixed;left:0;right:0;bottom:0;background:#111;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
-.tab button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
-.tab button span{font-size:20px}.tab button.on{color:var(--or)}
-.badge{position:absolute;top:-4px;right:-8px;background:var(--or);color:#111;border-radius:10px;font-size:11px;padding:0 6px;font-weight:700}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
-.in{width:100%;background:#111;border:1px solid var(--line);border-radius:12px;padding:11px;margin:4px 0 10px}
-.in:focus{outline:2px solid var(--or)}
-label{font-size:13px;color:var(--mut)}
-.ci{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.ci img{width:54px;height:54px;border-radius:12px;object-fit:cover}
-.q{display:flex;align-items:center;gap:8px}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#111;cursor:pointer}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
-.pc{border:2px solid var(--line);border-radius:18px;padding:16px 8px;text-align:center;cursor:pointer;background:#111;transition:.2s}
-.pc.on{transform:scale(1.03)}.pc.ali.on{border-color:#1677ff;background:#0b1a33}.pc.wx.on{border-color:#07c160;background:#08231a}
-.pc i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;margin:0 auto 6px;font-style:normal;font-weight:800;font-size:22px}
-.ali i{background:#1677ff}.wx i{background:#07c160}
-.st{display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;background:#2a1a0d;color:var(--or)}
-.note{background:#2a1a0d;border:1px solid #5a3510;border-radius:14px;padding:10px 12px;font-size:13px;color:var(--or2);margin:8px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.stats b{display:block;font-size:20px;color:var(--or)}
-.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--or);color:#111;padding:10px 18px;border-radius:20px;font-weight:700;z-index:9;animation:pop .2s}
-.empty{text-align:center;color:var(--mut);padding:40px 0}
-img.pv{width:120px;height:120px;border-radius:14px;object-fit:cover;display:block;margin-bottom:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;transition:.15s}
+.pill:active{transform:scale(.96)}
+.flag{width:26px;height:18px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12);display:block;flex:none}
+.langwrap{position:relative}
+.menu{position:absolute;right:0;top:46px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.6);padding:6px;min-width:200px;animation:pop .18s ease both}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:12px;font-weight:600;text-align:left}
+.menu button:hover,.menu button.on{background:var(--gs)}
+.cartbtn{display:none;position:relative}
+.badge{background:var(--o);color:#fff;border-radius:999px;min-width:20px;height:20px;padding:0 6px;font-size:12px;display:inline-grid;place-items:center}
+@media(min-width:900px){.cartbtn{display:inline-flex}}
+
+/* hero + nav */
+.hero{margin:14px 0;border-radius:24px;padding:22px 20px;color:#fff;background:linear-gradient(120deg,#1b1b1b 0%,#3a2210 50%,#ff7a1a 135%);border:1px solid #3a2a1c;position:relative;overflow:hidden}
+.hero h2{margin:0 0 4px;font-size:24px;line-height:1.2}
+.hero p{margin:0;opacity:.95}
+.hero:after{content:"🥤🍜🍟";position:absolute;right:12px;bottom:-6px;font-size:44px;opacity:.28;letter-spacing:6px}
+.search{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);padding:0 14px;background:#161616;color:var(--ink);margin-bottom:12px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;scroll-snap-type:x proximity}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;height:40px;padding:0 16px;border-radius:999px;background:#1f1f1f;font-weight:600;color:#cfcfcf;transition:.18s}
+.chip.on{background:var(--g);color:#000;box-shadow:0 6px 16px rgba(255,122,26,.35)}
+.chip:active{transform:scale(.95)}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s}
+.card.anim{animation:up .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*35ms)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(255,122,26,.12)}
+.ph{aspect-ratio:1/1;background:linear-gradient(135deg,#201a14,#2c1d10);display:grid;place-items:center;font-size:56px;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:10px;top:10px;background:var(--g);color:#000;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.out{background:#555;color:#fff}
+.cb{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb h3{margin:0;font-size:15px;line-height:1.3;font-weight:700}
+.cb p{margin:0;color:var(--mut);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px}
+.ctl{margin-left:auto;max-width:100%}
+.price{font-size:19px;font-weight:800;color:var(--o)}
+.add{background:var(--g);color:#000;font-weight:700;height:38px;padding:0 12px;white-space:nowrap;border-radius:999px;transition:.15s;box-shadow:0 6px 14px rgba(255,122,26,.3)}
+.add:active{transform:scale(.93)}
+.add[disabled]{background:#333;color:#888;box-shadow:none;cursor:not-allowed}
+.step{display:inline-flex;align-items:center;background:var(--gs);border-radius:999px;height:38px}
+.step button{width:34px;height:38px;border-radius:50%;font-size:20px;font-weight:700;color:var(--gd)}
+.step button:active{background:#4a2c12}
+.step b{min-width:24px;text-align:center}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+.empty .big{font-size:54px}
+footer{margin:30px 0;text-align:center;color:var(--mut);font-size:13px}
+footer a{color:var(--gd);font-weight:600;text-decoration:none}
+
+/* floating cart bar */
+.bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,120px);width:min(560px,calc(100% - 24px));z-index:25;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c1c1c;border:1px solid var(--g);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;
+ box-shadow:0 16px 36px rgba(255,122,26,.25);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.bar.on{transform:translate(-50%,0)}
+.bar b{font-size:18px}
+.bar .go{background:var(--g);height:44px;padding:0 20px;border-radius:999px;font-weight:800;color:#000}
+
+/* sheet */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .22s}
+.ov.on{opacity:1}
+.sheet{background:var(--card);width:100%;max-width:540px;max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;transform:translateY(40px);transition:transform .3s cubic-bezier(.2,.9,.3,1);padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.ov.on .sheet{transform:none}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:26px;max-height:90vh}}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sh h2{margin:0;font-size:20px;flex:1}
+.x{width:38px;height:38px;border-radius:50%;background:#262626;color:#fff;font-size:18px}
+.line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .th{width:58px;height:58px;border-radius:14px;overflow:hidden;background:var(--gs);display:grid;place-items:center;font-size:28px;flex:none}
+.line .th img{width:100%;height:100%;object-fit:cover}
+.line .in{flex:1;min-width:0}
+.line .in b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.line .in span{color:var(--o);font-weight:700}
+.rm{color:#ff8a76;font-size:13px;padding:6px}
+.sum{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:18px}
+.sum b{font-size:24px;color:var(--o)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:16px;background:var(--g);color:#000;font-weight:800;font-size:17px;box-shadow:0 10px 22px rgba(255,122,26,.3);transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{background:#333;color:#888;box-shadow:none;cursor:not-allowed}
+.btn.sec{background:#262626;color:var(--ink);box-shadow:none}
+.btn.ora{background:#ffb066;color:#000;box-shadow:0 10px 22px rgba(255,122,26,.3)}
+.btn.sm{height:42px;font-size:15px;width:auto;padding:0 16px;border-radius:12px}
+label.f{display:block;font-weight:700;margin:12px 0 6px}
+.in-t{width:100%;height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;background:#121212;color:var(--ink);transition:.15s}
+.in-t:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 4px rgba(255,122,26,.25)}
+textarea.in-t{height:70px;padding:10px 14px;resize:vertical}
+.room{font-size:26px;font-weight:800;letter-spacing:1px;text-align:center;height:60px}
+.err{color:#c2381f;font-size:13px;margin-top:6px;min-height:1em}
+.hint{color:var(--mut);font-size:13px;margin-top:6px}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;animation:up .35s both}
+.pay{position:relative;border:2px solid var(--line);border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;transition:.18s;background:#121212}
+.pay:active{transform:scale(.97)}
+.pay.on{box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.pay.on.alipay{border-color:#1677ff;background:#0f1b2e;color:#7db4ff}
+.pay.on.wechat{border-color:#07c160;background:#0c2217;color:#3ddc84}
+.pay .ck{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--ck,#999);color:#fff;font-size:13px;display:none;place-items:center}
+.pay.on .ck{display:grid}
+.pay.alipay{--ck:#1677ff}.pay.wechat{--ck:#07c160}
+.logo{width:52px;height:52px;border-radius:14px;display:block}
+.stat{background:#121212;border-radius:16px;padding:12px 14px;margin-top:14px;display:grid;gap:6px}
+.stat div{display:flex;justify-content:space-between;gap:10px}
+.stat span{color:var(--mut)}
+.chipst{background:var(--os);color:#ffb066;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
+.chipst.ok{background:var(--gs);color:var(--gd)}
+.chipst.bad{background:#2d1512;color:#ff8a76}
+.safe{color:var(--mut);font-size:12px;text-align:center;margin-top:10px}
+
+/* tracking */
+.track{max-width:560px;margin:16px auto}
+.tcard{border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.bigico{width:84px;height:84px;border-radius:50%;margin:4px auto 10px;display:grid;place-items:center;font-size:40px;background:var(--os)}
+.bigico.ok{background:var(--gs);animation:pop .5s both}
+.tcard h2{text-align:center;margin:0 0 4px}
+.tcard .sub{text-align:center;color:var(--mut);margin:0 0 14px}
+.steps{display:flex;justify-content:space-between;margin:18px 0;position:relative}
+.steps:before{content:"";position:absolute;left:12%;right:12%;top:14px;height:3px;background:var(--line)}
+.stp{flex:1;text-align:center;font-size:12px;color:var(--mut);position:relative}
+.stp i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid var(--line);margin:0 auto 6px;font-style:normal;font-size:13px;font-weight:700;position:relative}
+.stp.done{color:var(--gd);font-weight:700}
+.stp.done i{background:var(--g);border-color:var(--g);color:#000}
+.qr{display:grid;place-items:center;padding:12px}
+.qr svg{width:220px;height:220px;background:#fff;padding:10px;border-radius:14px}
+.note{background:var(--os);border-radius:14px;padding:12px;color:#ffc58a;font-size:14px;margin:10px 0}
+.copy{margin-top:6px}
+
+/* admin */
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs .chip{flex:1;text-align:center}
+.acard{border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;background:var(--card)}
+.arow{display:flex;gap:12px;align-items:center}
+.arow .th{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--gs);display:grid;place-items:center;font-size:30px;flex:none}
+.arow .th img{width:100%;height:100%;object-fit:cover}
+.arow .in{flex:1;min-width:0}
+.arow .in b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{height:38px;width:84px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px;text-align:right;background:#121212;color:var(--ink)}
+.mini:focus{border-color:var(--g);outline:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.lbl{color:var(--mut);font-size:12px}
+.off{opacity:.55}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{border-radius:18px;padding:14px;background:var(--gs)}
+.tile.o{background:var(--os)}
+.tile span{color:var(--mut);font-size:13px}
+.tile b{display:block;font-size:24px;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:linear-gradient(var(--g),#ffb066);border-radius:8px 8px 0 0;min-height:3px;position:relative;transition:height .5s}
+.bars div span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mut);white-space:nowrap}
+.bl{display:flex;gap:6px;font-size:10px;color:var(--mut);padding:4px}
+.bl span{flex:1;text-align:center}
+.big-room{display:inline-block;background:var(--g);color:#000;border-radius:12px;padding:4px 12px;font-weight:800;font-size:22px}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo .pv{width:110px;height:110px;border-radius:18px;background:var(--gs);display:grid;place-items:center;font-size:42px;overflow:hidden}
+.photo .pv img{width:100%;height:100%;object-fit:cover}
+.photo .col{display:grid;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+details summary{font-weight:700;cursor:pointer}
+.lg{display:flex;align-items:center;gap:8px;margin-top:8px}
+.lg .flag{flex:none}
+
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);background:#262626;border:1px solid var(--g);color:#fff;padding:11px 18px;border-radius:14px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 28px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{background:#7a2415;border-color:#ff8a76}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="logo">🦊 F<b>O</b>X</div><div class="sp"></div><button class="ib" id="alog">🔒</button><div class="lang"><button id="lb"></button><div class="menu" id="lm"></div></div></div><nav id="cats"></nav></header>
-<main id="app"></main>
-<div class="tab" id="tab"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-/* ===== SETUP: paste your Supabase keys here (see README). Empty = demo mode (this browser only) ===== */
-const CFG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",DEMO_ADMIN_PASSWORD:"fox",NTFY_TOPIC:"fox-store-k8x2m9qz47"};
-const sb=(CFG.SUPABASE_URL&&window.supabase)?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
-const LSr=k=>{try{return JSON.parse(localStorage.getItem("fox_"+k)||"{}")}catch(e){return{}}},LSw=(k,m)=>localStorage.setItem("fox_"+k,JSON.stringify(m));
-const imgUrl=id=>!id?"":id.startsWith("data:")?id:sb.storage.from("photos").getPublicUrl(id).data.publicUrl;
-function mkDb(){const T=p=>p.split("/")[0],I=p=>p.split("/")[1];
- const doc=p=>({
-  async set(d){if(sb){const{error}=await sb.from(T(p)).upsert({id:I(p),data:d});if(error)throw error}else{const m=LSr(T(p));m[I(p)]=d;LSw(T(p),m)}},
-  async update(d){if(sb){const{data}=await sb.from(T(p)).select("data").eq("id",I(p)).single();await doc(p).set({...(data&&data.data||{}),...d})}else{const m=LSr(T(p));m[I(p)]={...m[I(p)],...d};LSw(T(p),m)}},
-  async delete(){if(sb){const{error}=await sb.from(T(p)).delete().eq("id",I(p));if(error)throw error}else{const m=LSr(T(p));delete m[I(p)];LSw(T(p),m)}}});
- return{doc,collection:n=>({onSnapshot(cb){let last="";const load=async()=>{let rows;if(sb){const{data}=await sb.from(n).select("id,data");rows=data||[]}else rows=Object.entries(LSr(n)).map(([id,data])=>({id,data}));const j=JSON.stringify(rows);if(j!==last){last=j;cb({docs:rows.map(r=>({id:r.id,data:()=>r.data}))})}};load();setInterval(load,sb?4000:1500)}})}}
-const _assets={async upload(b){if(sb){const n=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";const{error}=await sb.storage.from("photos").upload(n,b,{contentType:"image/jpeg"});if(error)throw error;return{id:n}}
- return new Promise(r=>{const f=new FileReader();f.onload=()=>r({id:f.result});f.readAsDataURL(b)})}};
-const claude={async use(n){if(n==="db")return mkDb();if(n==="assets")return S.admin?_assets:null;if(n==="user")return{isOwner:async()=>sb?!!(await sb.auth.getSession()).data.session:sessionStorage.getItem("fox_admin")==="1"};return null}};
-async function adminLogin(){if(S.admin){if(sb)await sb.auth.signOut();sessionStorage.removeItem("fox_admin");location.reload();return}
- if(sb){const email=prompt("Email");if(!email)return;const password=prompt("Password");if(!password)return;const{error}=await sb.auth.signInWithPassword({email,password});if(error)return toast("⚠ "+error.message);location.reload()}
- else if(prompt("Admin password")===CFG.DEMO_ADMIN_PASSWORD){sessionStorage.setItem("fox_admin","1");location.reload()}else toast("⚠")}
-const L={
-zh:{n:"中文",f:"🇨🇳",shop:"商店",cart:"购物车",orders:"订单",admin:"管理",all:"全部",drinks:"饮料",chips:"薯片",noodles:"方便面",candy:"糖果巧克力",biscuits:"饼干",other:"其他零食",hero:"Fox 宿舍小卖部",sub:"零食饮料，送到宿舍门口",add:"加入购物车",out:"售罄",stock:"库存",room:"房间号",roomph:"例如：412",total:"合计",pay:"支付方式",ali:"支付宝",wx:"微信支付",place:"提交订单",empty:"暂无商品",cartEmpty:"购物车是空的",needRoom:"请输入房间号",needPay:"请选择支付方式",done:"订单已创建，编号",unpaid:"待支付",payst:"支付状态",payNote:"在线支付网关尚未接入，订单已保存为“待支付”，在收到支付平台验证通知前不会标记为已付款。",login:"无法连接数据库，请稍后重试",new:"新订单",preparing:"备货中",ready:"待配送",delivered:"已送达",cancelled:"已取消",name:"商品名称",desc:"描述",price:"价格 (¥)",qty:"库存数量",cat:"分类",gallery:"相册选图",camera:"拍照",save:"保存",edit:"编辑",del:"删除",saved:"已保存",no:"订单号",time:"时间",rev:"总收入",cnt:"订单数",top:"热销商品",noAdmin:"仅管理员可访问",items:"件",confirmDel:"确定删除？",uploading:"上传中…",pending:"待支付订单"},
-en:{n:"English",f:"🇬🇧",shop:"Shop",cart:"Cart",orders:"Orders",admin:"Admin",all:"All",drinks:"Drinks",chips:"Chips",noodles:"Instant noodles",candy:"Candy & chocolate",biscuits:"Biscuits & cookies",other:"Other snacks",hero:"Fox Dorm Store",sub:"Snacks and drinks delivered to your door",add:"Add to cart",out:"Sold out",stock:"Stock",room:"Room number",roomph:"e.g. 412",total:"Total",pay:"Payment method",ali:"Alipay",wx:"WeChat Pay",place:"Place order",empty:"No products yet",cartEmpty:"Your cart is empty",needRoom:"Enter your room number",needPay:"Choose a payment method",done:"Order created, no.",unpaid:"Awaiting payment",payst:"Payment status",payNote:"The online payment gateway is not connected yet. The order is saved as awaiting payment and will not be marked paid until verified confirmation arrives from the provider.",login:"Cannot reach the database, try again later",new:"New",preparing:"Preparing",ready:"Ready for delivery",delivered:"Delivered",cancelled:"Cancelled",name:"Product name",desc:"Description",price:"Price (¥)",qty:"Stock quantity",cat:"Category",gallery:"Gallery",camera:"Camera",save:"Save",edit:"Edit",del:"Delete",saved:"Saved",no:"Order no.",time:"Time",rev:"Total revenue",cnt:"Orders",top:"Best sellers",noAdmin:"Admins only",items:"pcs",confirmDel:"Delete?",uploading:"Uploading…",pending:"Unpaid orders"},
-ru:{n:"Русский",f:"🇷🇺",shop:"Магазин",cart:"Корзина",orders:"Заказы",admin:"Админ",all:"Все",drinks:"Напитки",chips:"Чипсы",noodles:"Лапша",candy:"Конфеты и шоколад",biscuits:"Печенье",other:"Другие снеки",hero:"Fox — магазин в общежитии",sub:"Снеки и напитки прямо к двери",add:"В корзину",out:"Нет в наличии",stock:"Остаток",room:"Номер комнаты",roomph:"напр. 412",total:"Итого",pay:"Способ оплаты",ali:"Alipay",wx:"WeChat Pay",place:"Оформить заказ",empty:"Товаров пока нет",cartEmpty:"Корзина пуста",needRoom:"Введите номер комнаты",needPay:"Выберите способ оплаты",done:"Заказ создан, №",unpaid:"Ожидает оплаты",payst:"Статус оплаты",payNote:"Платёжный шлюз ещё не подключён. Заказ сохранён как неоплаченный и не будет отмечен оплаченным до подтверждения от платёжной системы.",login:"Нет связи с базой, попробуйте позже",new:"Новый",preparing:"Готовится",ready:"Готов к доставке",delivered:"Доставлен",cancelled:"Отменён",name:"Название",desc:"Описание",price:"Цена (¥)",qty:"Количество",cat:"Категория",gallery:"Галерея",camera:"Камера",save:"Сохранить",edit:"Изменить",del:"Удалить",saved:"Сохранено",no:"Заказ №",time:"Время",rev:"Выручка",cnt:"Заказов",top:"Хиты продаж",noAdmin:"Только для админа",items:"шт.",confirmDel:"Удалить?",uploading:"Загрузка…",pending:"Неоплаченные"},
-tr:{n:"Türkçe",f:"🇹🇷",shop:"Mağaza",cart:"Sepet",orders:"Siparişler",admin:"Yönetim",all:"Tümü",drinks:"İçecekler",chips:"Cips",noodles:"Hazır noodle",candy:"Şeker ve çikolata",biscuits:"Bisküvi",other:"Diğer atıştırmalıklar",hero:"Fox Yurt Mağazası",sub:"Atıştırmalık ve içecekler kapınızda",add:"Sepete ekle",out:"Tükendi",stock:"Stok",room:"Oda numarası",roomph:"örn. 412",total:"Toplam",pay:"Ödeme yöntemi",ali:"Alipay",wx:"WeChat Pay",place:"Sipariş ver",empty:"Henüz ürün yok",cartEmpty:"Sepetiniz boş",needRoom:"Oda numarasını girin",needPay:"Ödeme yöntemi seçin",done:"Sipariş oluşturuldu, no.",unpaid:"Ödeme bekleniyor",payst:"Ödeme durumu",payNote:"Çevrimiçi ödeme ağ geçidi henüz bağlı değil. Sipariş ödenmemiş olarak kaydedildi; sağlayıcıdan doğrulama gelmeden ödendi sayılmaz.",login:"Veritabanına ulaşılamıyor",new:"Yeni",preparing:"Hazırlanıyor",ready:"Teslime hazır",delivered:"Teslim edildi",cancelled:"İptal",name:"Ürün adı",desc:"Açıklama",price:"Fiyat (¥)",qty:"Stok adedi",cat:"Kategori",gallery:"Galeri",camera:"Kamera",save:"Kaydet",edit:"Düzenle",del:"Sil",saved:"Kaydedildi",no:"Sipariş no.",time:"Zaman",rev:"Toplam gelir",cnt:"Sipariş",top:"Çok satanlar",noAdmin:"Yalnızca yönetici",items:"adet",confirmDel:"Silinsin mi?",uploading:"Yükleniyor…",pending:"Ödenmemiş"},
-tk:{n:"Türkmençe",f:"🇹🇲",shop:"Dükan",cart:"Sebet",orders:"Sargytlar",admin:"Dolandyryş",all:"Hemmesi",drinks:"Içgiler",chips:"Çips",noodles:"Çalt nahar lapşa",candy:"Süýji we şokolad",biscuits:"Piroženo",other:"Başga iýmitler",hero:"Fox ýataghana dükany",sub:"Iýmit we içgiler gapyňyza çenli",add:"Sebede goş",out:"Gutardy",stock:"Galyndy",room:"Otag belgisi",roomph:"mysal: 412",total:"Jemi",pay:"Töleg usuly",ali:"Alipay",wx:"WeChat Pay",place:"Sargyt et",empty:"Entek haryt ýok",cartEmpty:"Sebet boş",needRoom:"Otag belgisini giriziň",needPay:"Töleg usulyny saýlaň",done:"Sargyt döredildi, №",unpaid:"Töleg garaşylýar",payst:"Töleg ýagdaýy",payNote:"Onlaýn töleg ulgamy entek birikdirilmedi. Sargyt tölenmedik hökmünde saklandy we tassyklama gelmänkä tölendi diýlip bellenmez.",login:"Maglumat bazasyna baglanyp bolmady",new:"Täze",preparing:"Taýýarlanýar",ready:"Eltmäge taýyn",delivered:"Eltildi",cancelled:"Ýatyryldy",name:"Harydyň ady",desc:"Beýany",price:"Bahasy (¥)",qty:"Galyndy sany",cat:"Kategoriýa",gallery:"Galereýa",camera:"Kamera",save:"Ýatda sakla",edit:"Üýtget",del:"Poz",saved:"Saklandy",no:"Sargyt №",time:"Wagty",rev:"Jemi girdeji",cnt:"Sargyt",top:"Iň köp satylýan",noAdmin:"Diňe admin üçin",items:"sany",confirmDel:"Pozulsynmy?",uploading:"Ýüklenýär…",pending:"Tölenmedik"}};
-const CATS=["drinks","chips","noodles","candy","biscuits","other"],EM={drinks:"🥤",chips:"🍟",noodles:"🍜",candy:"🍫",biscuits:"🍪",other:"🍿"},ST=["new","preparing","ready","delivered","cancelled"];
-let lang="zh";try{lang=localStorage.getItem("fox_lang")||"zh"}catch(e){}if(!L[lang])lang="zh";
-let S={view:"shop",cat:"all",prods:[],orders:[],cart:{},admin:false,db:null,room:"",pay:"",edit:null,ok:null,msg:""};
-const t=k=>L[lang][k]||L.en[k]||k,$=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const yen=n=>"¥"+(Math.round(n*100)/100);
-function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function img(p,c){return p.img?`<img src="${esc(imgUrl(p.img))}" alt="" loading="lazy">`:`<div class="ph">${EM[p.cat]||"🍿"}</div>`}
-function head(){$("#alog").style.display=(S.admin||location.hash==="#admin")?"":"none";document.documentElement.lang=lang==="zh"?"zh-CN":lang;document.title="Fox · "+t("shop");
- $("#lb").textContent=L[lang].f+" "+L[lang].n+" ▾";
- $("#lm").innerHTML=Object.keys(L).map(k=>`<button data-l="${k}" class="${k===lang?"sel":""}"><span>${L[k].f}</span>${L[k].n}</button>`).join("");
- $("#cats").innerHTML=S.view==="shop"?["all",...CATS].map(c=>`<button class="chip ${S.cat===c?"on":""}" data-c="${c}">${c==="all"?"":(EM[c]+" ")}${t(c)}</button>`).join(""):"";
- const n=Object.values(S.cart).reduce((a,b)=>a+b,0);
- const tabs=[["shop","🏠",t("shop")],["cart","🛒",t("cart")]];if(S.admin)tabs.push(["orders","📋",t("orders")],["admin","⚙️",t("admin")]);
- $("#tab").innerHTML=tabs.map(([v,i,l])=>`<button data-v="${v}" class="${S.view===v?"on":""}"><span>${i}</span>${l}${v==="cart"&&n?`<em class="badge">${n}</em>`:""}</button>`).join("")}
-function shop(){const ps=S.prods.filter(p=>S.cat==="all"||p.cat===S.cat);
- return `<div class="hero"><h1>🦊 ${t("hero")}</h1><p>${t("sub")}</p></div>`+(S.msg?`<div class="note">${esc(S.msg)}</div>`:"")+
- (ps.length?`<div class="grid">${ps.map(p=>`<div class="card">${img(p)}<div class="cb"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="pr">${yen(p.price)}</span><small style="color:var(--mut)">${t("stock")} ${p.stock}</small></div><button class="btn" style="width:100%;margin-top:8px" data-add="${p.id}" ${p.stock<=(S.cart[p.id]||0)?"disabled":""}>${p.stock>0?t("add"):t("out")}</button></div></div>`).join("")}</div>`:`<div class="empty">${t("empty")}</div>`)}
-function cartV(){const ids=Object.keys(S.cart).filter(i=>S.prods.find(p=>p.id===i));
- if(S.ok)return `<div class="box"><h2>✅ ${t("done")} ${esc(S.ok.no)}</h2><p>${t("room")}: <b>${esc(S.ok.room)}</b> · ${t("total")}: <b class="pr">${yen(S.ok.total)}</b></p><p>${t("payst")}: <span class="st">${t("unpaid")}</span></p><div class="note">${t("payNote")}</div><button class="btn" data-v="shop">${t("shop")}</button></div>`;
- if(!ids.length)return `<div class="empty">🛒<br>${t("cartEmpty")}</div>`;
- const tot=ids.reduce((a,i)=>a+S.prods.find(p=>p.id===i).price*S.cart[i],0);
- return `<div class="box">${ids.map(i=>{const p=S.prods.find(x=>x.id===i);return `<div class="ci">${p.img?`<img src="${esc(imgUrl(p.img))}" alt="">`:`<span style="font-size:36px">${EM[p.cat]}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><div class="pr" style="font-size:15px">${yen(p.price)}</div></div><div class="q"><button data-q="${i}" data-d="-1">−</button>${S.cart[i]}<button data-q="${i}" data-d="1">+</button></div><button class="btn r" data-rm="${i}">✕</button></div>`}).join("")}</div>
- <div class="box"><label>${t("room")} *</label><input class="in" id="room" inputmode="numeric" maxlength="10" placeholder="${t("roomph")}" value="${esc(S.room)}">
- <label>${t("pay")} *</label><div class="pay"><div class="pc ali ${S.pay==="alipay"?"on":""}" data-p="alipay"><i>支</i><b>${t("ali")}</b></div><div class="pc wx ${S.pay==="wechat"?"on":""}" data-p="wechat"><i>微</i><b>${t("wx")}</b></div></div>
- <div class="row"><span>${t("total")}</span><span class="pr" style="font-size:26px">${yen(tot)}</span></div>
- <div class="row" style="margin:6px 0"><small>${t("payst")}</small><span class="st">${t("unpaid")}</span></div>
- <div class="note">${t("payNote")}</div><button class="btn" id="place" style="width:100%;padding:14px">${t("place")}</button></div>`}
-function adminV(){const e=S.edit||{};
- const rows=S.prods.map(p=>`<div class="ci">${p.img?`<img src="${esc(imgUrl(p.img))}" alt="">`:`<span style="font-size:36px">${EM[p.cat]}</span>`}<div style="flex:1"><b>${esc(p.name)}</b><br><small>${t(p.cat)} · ${yen(p.price)} · ${t("stock")} ${p.stock}</small></div><button class="btn g" data-ed="${p.id}">${t("edit")}</button><button class="btn r" data-del="${p.id}">✕</button></div>`).join("");
- return `<div class="box"><h3 style="margin-top:0">${e.id?t("edit"):"+"}</h3>${e.img?`<img class="pv" src="${esc(imgUrl(e.img))}" alt="">`:""}
- <div class="row" style="justify-content:flex-start;margin-bottom:10px"><button class="btn g" data-up="g">🖼 ${t("gallery")}</button><button class="btn g" data-up="c">📷 ${t("camera")}</button></div>
- <input type="file" id="fg" accept="image/*" hidden><input type="file" id="fc" accept="image/*" capture="environment" hidden>
- <label>${t("name")}</label><input class="in" id="pn" value="${esc(e.name)}"><label>${t("desc")}</label><textarea class="in" id="pd" rows="2">${esc(e.desc)}</textarea>
- <div class="row"><div style="flex:1"><label>${t("price")}</label><input class="in" id="pp" type="number" step="0.1" min="0" value="${e.price??""}"></div><div style="flex:1"><label>${t("qty")}</label><input class="in" id="ps" type="number" min="0" value="${e.stock??""}"></div></div>
- <label>${t("cat")}</label><select class="in" id="pc">${CATS.map(c=>`<option value="${c}" ${e.cat===c?"selected":""}>${t(c)}</option>`).join("")}</select>
- <button class="btn" id="psave" style="width:100%">${t("save")}</button></div><div class="box">${rows||`<div class="empty">${t("empty")}</div>`}</div>`}
-function ordersV(){const os=[...S.orders].sort((a,b)=>b.at-a.at),live=os.filter(o=>o.status!=="cancelled"),rev=live.reduce((a,o)=>a+o.total,0),cnt={};
- live.forEach(o=>o.items.forEach(i=>cnt[i.name]=(cnt[i.name]||0)+i.qty));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
- return `<div class="stats"><div><b>${yen(rev)}</b>${t("rev")}</div><div><b>${live.length}</b>${t("cnt")}</div><div><b>${os.filter(o=>o.pay!=="paid").length}</b>${t("pending")}</div></div>
- ${top.length?`<div class="box"><b>${t("top")}</b>${top.map(([n,q])=>`<div class="row"><span>${esc(n)}</span><b>${q}</b></div>`).join("")}</div>`:""}
- ${os.map(o=>`<div class="box"><div class="row"><b>#${esc(o.no)}</b><span class="pr">${yen(o.total)}</span></div><div>${t("room")}: <b style="font-size:20px;color:var(--or)">${esc(o.room)}</b></div><small style="color:var(--mut)">${new Date(o.at).toLocaleString()} · ${o.method==="alipay"?t("ali"):t("wx")} · <span class="st">${o.pay==="paid"?"PAID":t("unpaid")}</span></small>
- <div style="margin:8px 0">${o.items.map(i=>`<div class="row"><span>${esc(i.name)} × ${i.qty}</span><span>${yen(i.price*i.qty)}</span></div>`).join("")}</div>
- <select class="in" data-os="${o.id}">${ST.map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${t(s)}</option>`).join("")}</select></div>`).join("")||`<div class="empty">${t("empty")}</div>`}`}
-function render(){head();const v=S.view;if(!S.admin&&(v==="admin"||v==="orders"))S.view="shop";
- $("#app").innerHTML=S.view==="shop"?shop():S.view==="cart"?cartV():S.view==="admin"?adminV():ordersV()}
-async function shrink(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const m=900,k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(b=>r(b||f),"image/jpeg",.82)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)})}
-async function upload(f){try{const a=await claude.use("assets");if(!a)return toast(t("noAdmin"));toast(t("uploading"));const r=await a.upload(await shrink(f));S.edit={...(S.edit||{}),...read(),img:r.id};render()}catch(e){toast("⚠ "+(e.message||e))}}
-function read(){const g=i=>document.getElementById(i);return g("pn")?{name:g("pn").value,desc:g("pd").value,price:parseFloat(g("pp").value)||0,stock:parseInt(g("ps").value)||0,cat:g("pc").value}:{}}
-document.addEventListener("click",async ev=>{const e=ev.target.closest("button,.pc");if(!e)return;const d=e.dataset;
- if(e.id==="alog"){await adminLogin();return}
- if(e.id==="lb"){$("#lm").classList.toggle("on");return}else if(!e.closest(".lang"))$("#lm").classList.remove("on");
- if(d.l){lang=d.l;try{localStorage.setItem("fox_lang",lang)}catch(x){}$("#lm").classList.remove("on");render()}
- else if(d.c){S.cat=d.c;render()}else if(d.v){S.view=d.v;if(d.v!=="cart")S.ok=null;render()}
- else if(d.add){S.cart[d.add]=(S.cart[d.add]||0)+1;render();toast("✓ "+t("add"))}
- else if(d.q){const n=(S.cart[d.q]||0)+Number(d.d),p=S.prods.find(x=>x.id===d.q);if(n<=0)delete S.cart[d.q];else if(n<=p.stock)S.cart[d.q]=n;render()}
- else if(d.rm){delete S.cart[d.rm];render()}
- else if(d.p){S.room=($("#room")||{}).value||S.room;S.pay=d.p;render()}
- else if(e.id==="place"){S.room=$("#room").value.trim();if(!S.room)return toast(t("needRoom"));if(!S.pay)return toast(t("needPay"));if(!S.db)return toast(t("login"));
-  const ids=Object.keys(S.cart).filter(i=>S.prods.find(p=>p.id===i)),items=ids.map(i=>{const p=S.prods.find(x=>x.id===i);return{id:i,name:p.name,price:p.price,qty:S.cart[i]}}),total=items.reduce((a,i)=>a+i.price*i.qty,0),id="o"+Date.now()+Math.floor(Math.random()*1e3),o={no:String(Date.now()).slice(-6),room:S.room,items,total,at:Date.now(),status:"new",pay:"unpaid",method:S.pay};
-  try{await S.db.doc("orders/"+id).set(o);if(CFG.NTFY_TOPIC)fetch("https://ntfy.sh/"+encodeURIComponent(CFG.NTFY_TOPIC),{method:"POST",body:"Fox #"+o.no+"\nRoom / 房间: "+o.room+"\n"+o.items.map(i=>i.name+" x"+i.qty).join(", ")+"\n"+yen(o.total)}).catch(()=>{});S.ok=o;S.cart={};S.room="";S.pay="";render()}catch(x){toast(t("login"))}}
- else if(d.up){document.getElementById(d.up==="g"?"fg":"fc").click()}
- else if(d.ed){S.edit={...S.prods.find(p=>p.id===d.ed)};render();scrollTo(0,0)}
- else if(d.del){if(confirm(t("confirmDel"))){try{await S.db.doc("products/"+d.del).delete()}catch(x){toast("⚠")}}}
- else if(e.id==="psave"){const v={...(S.edit||{}),...read()};if(!v.name)return;const id=v.id||"p"+Date.now();delete v.id;try{await S.db.doc("products/"+id).set(v);S.edit=null;toast(t("saved"));render()}catch(x){toast("⚠ "+(x.message||x))}}
-});
-document.addEventListener("change",async ev=>{const e=ev.target;if(e.id==="fg"||e.id==="fc"){if(e.files[0])upload(e.files[0]);e.value=""}
- if(e.dataset.os){try{await S.db.doc("orders/"+e.dataset.os).update({status:e.value})}catch(x){toast("⚠")}}});
-(async function init(){render();
- try{const u=await claude.use("user");S.admin=!!(u&&await u.isOwner());}catch(e){}
- try{S.db=await claude.use("db")}catch(e){}
- if(!sb){S.msg="Demo mode: data is stored only in this browser. Add Supabase keys in index.html (see README)."}
- S.db.collection("products").onSnapshot(s=>{S.prods=s.docs.map(d=>({id:d.id,...d.data()}));if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()});
- if(S.admin)S.db.collection("orders").onSnapshot(s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==="orders"&&!/SELECT/.test((document.activeElement||{}).tagName||""))render()});
- render();if(location.hash==="#admin"&&!S.admin)setTimeout(adminLogin,400)})();
-window.addEventListener("hashchange",()=>location.reload());
+/* ========= НАСТРОЙКИ ========= */
+var CFG = {
+  URL: "https://wnznklrgoatsclgokjne.supabase.co",
+  KEY: "sb_publishable_iZ5Tk0vOLc2gJ3o-VnmIpg_lngy4__e",   // публичный ключ (anon/publishable), его можно держать в браузере
+  WECHAT_MODE: "h5",           // "h5" (телефон, обычный браузер) или "native" (QR-код). На компьютере всегда QR.
+  PHONES: ["19557535679", "19588232041"]
+};
+
+/* Загрузка supabase-js с запасными CDN (на случай, если один недоступен) */
+(function () {
+  var urls = [
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
+    "https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
+    "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"
+  ], i = 0;
+  function next() {
+    if (i >= urls.length) { document.getElementById("app").textContent = "Cannot load libraries / 无法加载组件，请检查网络"; return; }
+    var s = document.createElement("script");
+    s.src = urls[i++]; s.onload = function () { window.supabase ? boot() : next(); }; s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+
+function boot() {
+"use strict";
+var db = supabase.createClient(CFG.URL, CFG.KEY);
+
+/* ========= ЯЗЫКИ ========= */
+var LANGS = ["zh", "en", "ru", "tr", "tk"];
+var LNAME = { zh: "简体中文", en: "English", ru: "Русский", tr: "Türkçe", tk: "Türkmençe" };
+var LOCALE = { zh: "zh-CN", en: "en-GB", ru: "ru-RU", tr: "tr-TR", tk: "tr-TR" };
+function star(cx, cy, R, r, rot) {
+  var p = [];
+  for (var k = 0; k < 10; k++) { var a = rot + k * Math.PI / 5, rr = k % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(2) + "," + (cy + rr * Math.sin(a)).toFixed(2)); }
+  return p.join(" ");
+}
+var FLAGS = {
+  zh: '<rect width="30" height="20" fill="#de2910"/><polygon fill="#ffde00" points="' + star(5.5, 5.5, 3, 1.2, -Math.PI / 2) + '"/>' +
+      '<circle cx="10.5" cy="2.5" r=".9" fill="#ffde00"/><circle cx="12.2" cy="4.8" r=".9" fill="#ffde00"/><circle cx="12.2" cy="7.5" r=".9" fill="#ffde00"/><circle cx="10.5" cy="9.7" r=".9" fill="#ffde00"/>',
+  en: '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6.5"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.6"/>',
+  ru: '<rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/>',
+  tr: '<rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.4" cy="10" r="4" fill="#e30a17"/><polygon fill="#fff" points="' + star(16.6, 10, 2.6, 1.05, -Math.PI / 2) + '"/>',
+  tk: '<rect width="30" height="20" fill="#00843d"/><rect x="3" width="5.5" height="20" fill="#d22630"/><circle cx="15" cy="5" r="2.6" fill="#fff"/><circle cx="16" cy="4.3" r="2.3" fill="#00843d"/><circle cx="18.5" cy="6.5" r=".7" fill="#fff"/><circle cx="20.5" cy="6.5" r=".7" fill="#fff"/><circle cx="22.5" cy="6.5" r=".7" fill="#fff"/>'
+};
+function flag(c) {
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 30 20"); s.setAttribute("class", "flag"); s.setAttribute("aria-hidden", "true");
+  s.innerHTML = FLAGS[c]; return s;
+}
+
+/* [中文, English, Русский, Türkçe, Türkmençe] */
+var S = {
+ brand_sub: ["宿舍小卖部","Dorm Shop","Магазин","Yurt Market","Ýatakhana"],
+ tagline: ["零食饮料，直送宿舍","Snacks & drinks, delivered to your room","Снеки и напитки прямо в вашу комнату","Atıştırmalık ve içecekler odanıza gelsin","Ýeňil naharlar we içgiler otagyňyza gelýär"],
+ search: ["搜索商品","Search products","Поиск товаров","Ürün ara","Haryt gözle"],
+ all: ["全部","All","Все","Tümü","Hemmesi"],
+ cat_drinks: ["饮料","Drinks","Напитки","İçecekler","Içgiler"],
+ cat_chips: ["薯片","Chips","Чипсы","Cipsler","Çipsler"],
+ cat_noodles: ["方便面","Instant noodles","Лапша быстрого приготовления","Hazır noodle","Çalt lapşa"],
+ cat_candy: ["糖果巧克力","Candy & chocolate","Конфеты и шоколад","Şeker ve çikolata","Süýji we şokolad"],
+ cat_biscuits: ["饼干","Biscuits & cookies","Печенье","Bisküvi ve kurabiye","Peçenye we biskwit"],
+ cat_other: ["其他零食","Other snacks","Другие снеки","Diğer atıştırmalıklar","Beýleki iýmitler"],
+ add: ["加入购物车","Add to cart","В корзину","Sepete ekle","Sebede goş"],
+ soldout: ["已售罄","Sold out","Нет в наличии","Tükendi","Gutardy"],
+ left: ["仅剩 {n} 件","Only {n} left","Осталось {n}","Son {n} adet","{n} sany galdy"],
+ cart: ["购物车","Cart","Корзина","Sepet","Sebet"],
+ cart_empty: ["购物车是空的","Your cart is empty","Корзина пуста","Sepetiniz boş","Sebediňiz boş"],
+ items: ["{n} 件商品","{n} items","Товаров: {n}","{n} ürün","{n} haryt"],
+ total: ["合计","Total","Итого","Toplam","Jemi"],
+ view_cart: ["查看购物车","View cart","Открыть корзину","Sepeti gör","Sebedi gör"],
+ checkout: ["去结算","Checkout","Оформить заказ","Ödemeye geç","Sargyt etmek"],
+ remove: ["删除","Remove","Удалить","Kaldır","Aýyr"],
+ back: ["返回","Back","Назад","Geri","Yza"],
+ room: ["房间号","Room number","Номер комнаты","Oda numarası","Otag belgisi"],
+ room_ph: ["例如 412","e.g. 412","например, 412","örn. 412","meselem, 412"],
+ room_hint: ["只需填写房间号，我们送到您的房间","Just your room number — we deliver to your room","Нужен только номер комнаты — мы доставим к двери","Sadece oda numaranız yeterli, odanıza getiririz","Diňe otag belgiňiz ýeterlik, otagyňyza eltýäris"],
+ room_err: ["请输入有效的房间号（字母、数字或-，最多10位）","Enter a valid room number (letters, digits or -, up to 10)","Введите корректный номер комнаты (буквы, цифры или -, до 10 символов)","Geçerli bir oda numarası girin (harf, rakam veya -, en çok 10)","Dogry otag belgisini giriziň (harp, san ýa-da -, iň köp 10)"],
+ choose_pay: ["选择支付方式","Choose payment method","Выберите способ оплаты","Ödeme yöntemini seçin","Töleg usulyny saýlaň"],
+ alipay: ["支付宝","Alipay","Alipay","Alipay","Alipay"],
+ wechat: ["微信支付","WeChat Pay","WeChat Pay","WeChat Pay","WeChat Pay"],
+ pay_now: ["确认并支付 {amt}","Pay {amt}","Оплатить {amt}","{amt} öde","{amt} töle"],
+ paying: ["正在打开支付…","Opening payment…","Открываем оплату…","Ödeme açılıyor…","Töleg açylýar…"],
+ pay_status: ["支付状态","Payment status","Статус оплаты","Ödeme durumu","Töleg ýagdaýy"],
+ method: ["支付方式","Method","Способ","Yöntem","Usul"],
+ not_chosen: ["未选择","Not selected","Не выбран","Seçilmedi","Saýlanmady"],
+ secure: ["支付由支付宝 / 微信官方完成，本站不保存任何支付信息","Payment is handled by Alipay / WeChat. We never store payment details.","Оплата проходит через Alipay / WeChat. Мы не храним платёжные данные.","Ödeme Alipay / WeChat üzerinden yapılır. Ödeme bilgileriniz saklanmaz.","Töleg Alipay / WeChat arkaly amala aşyrylýar. Töleg maglumatlary saklanmaýar."],
+ order_no: ["订单号","Order no.","Заказ №","Sipariş no","Sargyt №"],
+ st_pending_payment: ["待支付","Awaiting payment","Ожидает оплаты","Ödeme bekleniyor","Töleg garaşylýar"],
+ st_new: ["已支付 · 新订单","Paid · New order","Оплачен · Новый","Ödendi · Yeni sipariş","Tölendi · Täze sargyt"],
+ st_preparing: ["备货中","Preparing","Готовится","Hazırlanıyor","Taýýarlanýar"],
+ st_ready: ["待配送","Ready for delivery","Готов к доставке","Teslimata hazır","Eltmäge taýýar"],
+ st_delivered: ["已送达","Delivered","Доставлен","Teslim edildi","Eltildi"],
+ st_cancelled: ["已取消","Cancelled","Отменён","İptal edildi","Ýatyryldy"],
+ s_paid: ["已付款","Paid","Оплата","Ödendi","Tölendi"],
+ s_prep: ["备货","Preparing","Сборка","Hazırlık","Taýýarlyk"],
+ s_ready: ["待配送","Ready","Готов","Hazır","Taýýar"],
+ s_deliv: ["送达","Delivered","Доставка","Teslim","Eltildi"],
+ track_title: ["订单跟踪","Order tracking","Отслеживание заказа","Sipariş takibi","Sargydy yzarlamak"],
+ confirming: ["付款成功后本页会自动更新","This page updates automatically once payment is confirmed","Страница обновится сама после подтверждения оплаты","Ödeme onaylanınca sayfa otomatik güncellenir","Töleg tassyklanansoň sahypa awtomatiki täzelenýär"],
+ paid_ok: ["付款成功，正在为您备货","Payment confirmed — we are on it","Оплата подтверждена — собираем заказ","Ödeme onaylandı, siparişiniz hazırlanıyor","Töleg tassyklandy, sargydyňyz taýýarlanýar"],
+ time_left: ["请在 {t} 内完成支付","Please pay within {t}","Оплатите в течение {t}","{t} içinde ödeme yapın","{t} içinde töläň"],
+ pay_again: ["重新支付","Pay again","Оплатить снова","Tekrar öde","Ýene töle"],
+ cancel_order: ["取消订单","Cancel order","Отменить заказ","Siparişi iptal et","Sargydy ýatyr"],
+ back_shop: ["继续购物","Back to shop","Вернуться в магазин","Alışverişe dön","Dükana dolan"],
+ scan_qr: ["请用微信扫描二维码支付","Scan with WeChat to pay","Отсканируйте QR в WeChat","Ödemek için WeChat ile tarayın","Tölemek üçin WeChat bilen skanirläň"],
+ wx_hint: ["微信内无法打开支付宝。请点击右上角“…”，选择“在浏览器打开”，再支付。","Alipay can't open inside WeChat. Tap “…” at the top right, choose “Open in browser”, then pay.","Alipay не открывается внутри WeChat. Нажмите «…» вверху справа → «Открыть в браузере», затем оплатите.","Alipay WeChat içinde açılmaz. Sağ üstte “…” → “Tarayıcıda aç”, sonra ödeyin.","Alipay WeChat içinde açylmaýar. Ýokarky sagdaky “…” → “Brauzerde aç”, soň töläň."],
+ copy_link: ["复制订单链接","Copy order link","Скопировать ссылку на заказ","Sipariş bağlantısını kopyala","Sargyt salgysyny göçür"],
+ copied: ["已复制","Copied","Скопировано","Kopyalandı","Göçürildi"],
+ contact: ["联系电话","Contact","Контакты","İletişim","Habarlaşmak"],
+ err_stock: ["部分商品库存不足，已为您更新库存","Some items are out of stock; stock has been updated.","Некоторых товаров не хватает; остатки обновлены.","Bazı ürünlerin stoğu yetersiz; stok güncellendi.","Käbir harytlar ýeterlik däl; galyndy täzelendi."],
+ err_net: ["网络错误，请重试","Network error, please try again","Ошибка сети, попробуйте ещё раз","Ağ hatası, tekrar deneyin","Tor ýalňyşlygy, gaýtadan synanyşyň"],
+ err_pay: ["无法发起支付，请稍后重试","Could not start payment. Please try again.","Не удалось начать оплату. Повторите позже.","Ödeme başlatılamadı. Lütfen tekrar deneyin.","Töleg başlanmady. Soňrak synanyşyň."],
+ err_expired: ["订单已超时，请重新下单","Order expired. Please place a new order.","Время заказа истекло. Оформите новый.","Sipariş süresi doldu. Yeni sipariş verin.","Sargydyň wagty gutardy. Täze sargyt ediň."],
+ err_closed: ["订单已关闭","This order is closed","Заказ закрыт","Bu sipariş kapatıldı","Bu sargyt ýapyldy"],
+ already_paid: ["该订单已支付","This order is already paid","Заказ уже оплачен","Bu sipariş zaten ödendi","Bu sargyt eýýäm tölenipdir"],
+ err_generic: ["出错了，请重试","Something went wrong","Что-то пошло не так","Bir hata oluştu","Ýalňyşlyk ýüze çykdy"],
+ not_found: ["未找到该订单","Order not found","Заказ не найден","Sipariş bulunamadı","Sargyt tapylmady"],
+ loading: ["加载中…","Loading…","Загрузка…","Yükleniyor…","Ýüklenýär…"],
+ empty_shop: ["暂无商品","No products yet","Товаров пока нет","Henüz ürün yok","Entek haryt ýok"],
+ /* admin */
+ adm_title: ["管理后台","Admin","Админка","Yönetim","Admin"],
+ login: ["登录","Log in","Войти","Giriş","Girmek"],
+ email: ["邮箱","Email","Email","E-posta","E-poçta"],
+ password: ["密码","Password","Пароль","Şifre","Parol"],
+ logout: ["退出","Log out","Выйти","Çıkış","Çykmak"],
+ no_access: ["此账号没有管理员权限","This account is not an admin","У этого аккаунта нет прав администратора","Bu hesap yönetici değil","Bu hasabyň admin hukugy ýok"],
+ tab_products: ["商品","Products","Товары","Ürünler","Harytlar"],
+ tab_orders: ["订单","Orders","Заказы","Siparişler","Sargytlar"],
+ tab_stats: ["统计","Stats","Статистика","İstatistik","Statistika"],
+ add_product: ["添加商品","Add product","Добавить товар","Ürün ekle","Haryt goş"],
+ edit: ["编辑","Edit","Изменить","Düzenle","Üýtget"],
+ del: ["删除","Delete","Удалить","Sil","Poz"],
+ save: ["保存","Save","Сохранить","Kaydet","Ýatda sakla"],
+ cancel: ["取消","Cancel","Отмена","İptal","Ýatyr"],
+ photo: ["商品照片","Photo","Фото","Fotoğraf","Surat"],
+ gallery: ["从相册选择","Choose from gallery","Выбрать из галереи","Galeriden seç","Galereýadan saýla"],
+ camera: ["拍照","Take photo","Сфотографировать","Fotoğraf çek","Surat düşür"],
+ rm_photo: ["移除照片","Remove photo","Убрать фото","Fotoğrafı kaldır","Suraty aýyr"],
+ pname: ["商品名称","Name","Название","Ad","Ady"],
+ pdescr: ["商品描述","Description","Описание","Açıklama","Düşündiriş"],
+ price: ["价格 (¥)","Price (¥)","Цена (¥)","Fiyat (¥)","Bahasy (¥)"],
+ stock: ["库存","Stock","Остаток","Stok","Galyndy"],
+ category: ["分类","Category","Категория","Kategori","Kategoriýa"],
+ active: ["上架销售","Visible in shop","Показывать в магазине","Mağazada göster","Dükanda görkez"],
+ translations: ["各语言名称和描述（可选）","Names & descriptions per language (optional)","Названия и описания по языкам (необязательно)","Dillere göre ad ve açıklama (isteğe bağlı)","Dillere görä at we düşündiriş (hökmany däl)"],
+ confirm_delete: ["确定删除此商品？","Delete this product?","Удалить этот товар?","Bu ürün silinsin mi?","Bu haryt pozulsynmy?"],
+ saved: ["已保存","Saved","Сохранено","Kaydedildi","Ýatda saklandy"],
+ uploading: ["正在上传…","Uploading…","Загрузка…","Yükleniyor…","Ýüklenýär…"],
+ name_req: ["请至少填写一个名称","Enter at least one name","Введите хотя бы одно название","En az bir ad girin","Azyndan bir at giriziň"],
+ price_req: ["请填写正确的价格和库存","Enter a valid price and stock","Укажите корректные цену и остаток","Geçerli fiyat ve stok girin","Dogry baha we galyndy giriziň"],
+ f_open: ["进行中","Active","Активные","Aktif","Işjeň"],
+ f_unpaid: ["未支付","Unpaid","Неоплаченные","Ödenmemiş","Tölenmedik"],
+ act_preparing: ["开始备货","Start preparing","Начать готовить","Hazırlamaya başla","Taýýarlamaga başla"],
+ act_ready: ["备货完成","Mark ready","Готов к доставке","Hazır olarak işaretle","Taýýar diýip bellä"],
+ act_delivered: ["确认送达","Mark delivered","Отметить доставленным","Teslim edildi olarak işaretle","Eltildi diýip bellä"],
+ cancel_paid_warn: ["取消已支付的订单后，需要您在支付宝/微信商户后台手动退款。继续？","After cancelling a paid order you must refund it manually in the Alipay / WeChat merchant portal. Continue?","После отмены оплаченного заказа возврат нужно сделать вручную в кабинете Alipay / WeChat. Продолжить?","Ödenmiş siparişi iptal ederseniz Alipay / WeChat panelinden elle iade yapmalısınız. Devam?","Tölenen sargydy ýatyrsaňyz, Alipay / WeChat panelinde el bilen yzyna töleg etmeli. Dowam etmelimi?"],
+ refund_due: ["需手动退款","Refund manually","Нужен возврат","Elle iade gerekli","El bilen yzyna töleg"],
+ no_orders: ["暂无订单","No orders","Заказов нет","Sipariş yok","Sargyt ýok"],
+ rev_total: ["累计收入","Total revenue","Общая выручка","Toplam gelir","Jemi girdeji"],
+ rev_today: ["今日收入","Today","Сегодня","Bugün","Şu gün"],
+ orders_paid: ["已付订单","Paid orders","Оплаченных заказов","Ödenen sipariş","Tölenen sargyt"],
+ orders_open: ["待处理","To process","В работе","İşlemde","Işde"],
+ last14: ["近14天销售额 (¥)","Sales, last 14 days (¥)","Продажи за 14 дней (¥)","Son 14 gün satış (¥)","Soňky 14 gün satuw (¥)"],
+ top: ["热销商品","Top products","Популярные товары","Çok satanlar","Iň köp satylanlar"],
+ sold: ["已售","sold","продано","satıldı","satyldy"],
+ new_paid: ["新的已付订单！","New paid order!","Новый оплаченный заказ!","Yeni ödenmiş sipariş!","Täze tölenen sargyt!"]
+};
+var CATS = ["drinks", "chips", "noodles", "candy", "biscuits", "other"];
+var CAT_ICO = { drinks: "🥤", chips: "🍟", noodles: "🍜", candy: "🍬", biscuits: "🍪", other: "🍿" };
+
+var state = { lang: "zh", products: null, cat: "all", q: "", cart: {}, sheet: null, checkout: { room: "", method: null }, timers: [], qr: null, user: null };
+try { var sl = localStorage.getItem("lang"); if (LANGS.indexOf(sl) >= 0) state.lang = sl; } catch (e) {}
+try { state.cart = JSON.parse(localStorage.getItem("cart") || "{}") || {}; } catch (e) { state.cart = {}; }
+function LI() { return LANGS.indexOf(state.lang); }
+function t(k, v) {
+  var s = (S[k] || [k])[LI()] || S[k][1] || k;
+  if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]);
+  return s;
+}
+var IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent);
+var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent);
+
+/* ========= утилиты ========= */
+function $(s, r) { return (r || document).querySelector(s); }
+function h(tag, a) {
+  var e = document.createElement(tag), kids = Array.prototype.slice.call(arguments, 2);
+  a = a || {};
+  for (var k in a) {
+    var v = a[k];
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+    else if (["value", "checked", "disabled", "selected", "hidden"].indexOf(k) >= 0) e[k] = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  (function add(list) {
+    list.forEach(function (c) {
+      if (Array.isArray(c)) return add(c);
+      if (c == null || c === false) return;
+      e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+  })(kids);
+  return e;
+}
+function yen(n) { n = Number(n); return "¥" + (Number.isInteger(n) ? n : n.toFixed(2)); }
+function pick(obj) {
+  if (!obj) return "";
+  return obj[state.lang] || obj.zh || obj.en || obj.ru || obj.tr || obj.tk || "";
+}
+function toast(msg, bad) {
+  var el = $("#toast"); el.textContent = msg; el.className = "on" + (bad ? " bad" : "");
+  clearTimeout(toast.t); toast.t = setTimeout(function () { el.className = ""; }, 2800);
+}
+function fmtTime(x) {
+  try { return new Date(x).toLocaleString(LOCALE[state.lang], { hour12: false, timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+  catch (e) { return new Date(x).toLocaleString(); }
+}
+function errText(e) {
+  var m = (e && (e.message || e.error)) || "";
+  if (/^OUT_OF_STOCK|PRODUCT_GONE/.test(m)) return t("err_stock");
+  if (/ROOM_INVALID/.test(m)) return t("room_err");
+  if (/CART_EMPTY/.test(m)) return t("cart_empty");
+  if (/ORDER_EXPIRED/.test(m)) return t("err_expired");
+  if (/ORDER_CLOSED/.test(m)) return t("err_closed");
+  if (/ALREADY_PAID/.test(m)) return t("already_paid");
+  if (/PROVIDER_ERROR|BAD_METHOD/.test(m)) return t("err_pay");
+  if (/fetch|network|Failed/i.test(m)) return t("err_net");
+  return t("err_generic");
+}
+function stopTimers() { state.timers.forEach(clearInterval); state.timers = []; }
+
+/* ========= логотипы оплаты (упрощённые, замените на официальные файлы из кабинетов платёжных систем) ========= */
+function alipayLogo() {
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 52 52"); s.setAttribute("class", "logo");
+  s.innerHTML = '<rect width="52" height="52" rx="13" fill="#1677ff"/><text x="26" y="37" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="PingFang SC,Microsoft YaHei,sans-serif">支</text>';
+  return s;
+}
+function wechatLogo() {
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 52 52"); s.setAttribute("class", "logo");
+  s.innerHTML = '<rect width="52" height="52" rx="13" fill="#07c160"/><ellipse cx="22" cy="23" rx="11" ry="9.2" fill="#fff"/><ellipse cx="33" cy="31" rx="9" ry="7.5" fill="#fff" stroke="#07c160" stroke-width="2"/><circle cx="18.5" cy="21" r="1.4" fill="#07c160"/><circle cx="25.5" cy="21" r="1.4" fill="#07c160"/><circle cx="30" cy="30" r="1.2" fill="#07c160"/><circle cx="36" cy="30" r="1.2" fill="#07c160"/>';
+  return s;
+}
+
+/* ========= корзина ========= */
+function saveCart() { try { localStorage.setItem("cart", JSON.stringify(state.cart)); } catch (e) {} }
+function prodById(id) { return (state.products || []).filter(function (p) { return p.id === id; })[0]; }
+function cartCount() { var n = 0; for (var k in state.cart) n += state.cart[k]; return n; }
+function cartTotal() {
+  var s = 0; for (var k in state.cart) { var p = prodById(+k); if (p) s += Number(p.price) * state.cart[k]; }
+  return Math.round(s * 100) / 100;
+}
+function setQty(id, q) {
+  var p = prodById(id); if (!p) return;
+  q = Math.max(0, Math.min(q, p.stock, 20));
+  if (q === 0) delete state.cart[id]; else state.cart[id] = q;
+  saveCart(); paintAll();
+}
+function pruneCart() {
+  for (var k in state.cart) {
+    var p = prodById(+k);
+    if (!p || p.stock < 1) delete state.cart[k]; else state.cart[k] = Math.min(state.cart[k], p.stock, 20);
+  }
+  saveCart();
+}
+var painters = [];
+function paintAll() { painters.forEach(function (f) { f(); }); paintBar(); if (state.sheet && state.sheet.live) rebuildSheet(); }
+
+/* ========= шапка ========= */
+function header() {
+  var menuOpen = false, wrap = h("div", { class: "langwrap" });
+  var btn = h("button", { class: "pill", "aria-label": "Language", onclick: function (e) { e.stopPropagation(); toggle(); } },
+    flag(state.lang), h("span", null, LNAME[state.lang]), "▾");
+  function toggle() {
+    var old = $(".menu", wrap); if (old) { old.remove(); return; }
+    var m = h("div", { class: "menu" }, LANGS.map(function (c) {
+      return h("button", { class: c === state.lang ? "on" : "", onclick: function () { setLang(c); } }, flag(c), LNAME[c]);
+    }));
+    wrap.append(m);
+    setTimeout(function () { document.addEventListener("click", function once() { var mm = $(".menu", wrap); if (mm) mm.remove(); document.removeEventListener("click", once); }); }, 0);
+  }
+  wrap.append(btn);
+  var cartBtn = h("button", { class: "pill cartbtn", onclick: function () { if (cartCount()) openCart(); } }, "🛒 ", t("cart"), h("span", { class: "badge", id: "hbadge" }, cartCount()));
+  return h("header", { class: "top" }, h("div", { class: "wrap" },
+    h("div", { class: "brand", onclick: function () { location.hash = ""; }, role: "link", tabindex: "0" }, h("i", null, "🦊"), "Fox", h("small", null, t("brand_sub"))),
+    h("div", { class: "sp" }), cartBtn, wrap));
+}
+function setLang(c) {
+  state.lang = c; try { localStorage.setItem("lang", c); } catch (e) {}
+  document.documentElement.lang = c === "zh" ? "zh-CN" : c;
+  document.title = c === "zh" ? "Fox 宿舍小卖部" : "Fox " + t("brand_sub");
+  render();
+  if (state.sheet) rebuildSheet();
+}
+
+/* ========= маршрутизация ========= */
+function render() {
+  stopTimers(); painters = [];
+  var app = $("#app"); app.replaceChildren(header());
+  var main = h("main", { class: "wrap", id: "view" }); app.append(main);
+  var hs = location.hash, m;
+  if (hs === "#admin") renderAdmin(main);
+  else if ((m = hs.match(/^#order=(.+)$/))) renderOrder(main, decodeURIComponent(m[1]));
+  else renderStore(main);
+  app.append(h("footer", null, h("div", null, t("contact"), ": ", CFG.PHONES.map(function (p, i) { return [i ? " · " : "", h("a", { href: "tel:" + p }, p)]; }))));
+  paintBar();
+}
+window.addEventListener("hashchange", function () { closeSheet(true); render(); window.scrollTo(0, 0); });
+
+/* ========= витрина ========= */
+async function loadProducts() {
+  var r = await db.from("shop_products").select("*").eq("active", true).order("id");
+  if (r.error) throw r.error;
+  state.products = r.data; pruneCart();
+}
+/* Тихое обновление витрины: подхватывает правки админа с любого устройства */
+var syncBusy = false;
+async function syncProducts() {
+  if (syncBusy || document.hidden || !state.products) return;
+  var onStore = !location.hash || location.hash === "#";
+  if (!onStore) return;
+  syncBusy = true;
+  try {
+    var r = await db.from("shop_products").select("*").eq("active", true).order("id");
+    if (r.error || !r.data) return;
+    if (JSON.stringify(r.data) === JSON.stringify(state.products)) return;
+    var oldCart = JSON.stringify(state.cart);
+    state.products = r.data; pruneCart();
+    paintGrid(false); paintBar();
+    if (state.sheet && state.sheet.live) rebuildSheet();
+    if (oldCart !== JSON.stringify(state.cart)) toast(t("err_stock"));
+  } catch (e) {} finally { syncBusy = false; }
+}
+setInterval(syncProducts, 6000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) syncProducts(); });
+window.addEventListener("focus", syncProducts);
+window.addEventListener("online", syncProducts);
+try {
+  db.channel("shop-live").on("postgres_changes", { event: "*", schema: "public", table: "shop_products" }, function () { syncProducts(); }).subscribe();
+} catch (e) {}
+function renderStore(main) {
+  main.append(h("section", { class: "hero" }, h("h2", null, "🦊 Fox"), h("p", null, t("tagline"))));
+  main.append(h("input", { class: "search", type: "search", placeholder: "🔍 " + t("search"), value: state.q, oninput: function (e) { state.q = e.target.value; paintGrid(); } }));
+  var cats = h("nav", { class: "cats", "aria-label": "Categories" });
+  ["all"].concat(CATS).forEach(function (c) {
+    cats.append(h("button", { class: "chip" + (state.cat === c ? " on" : ""), onclick: function () {
+      state.cat = c; Array.prototype.forEach.call(cats.children, function (b) { b.classList.remove("on"); }); this.classList.add("on"); paintGrid(true);
+    } }, c === "all" ? t("all") : (CAT_ICO[c] + " " + t("cat_" + c))));
+  });
+  main.append(cats);
+  var grid = h("div", { class: "grid", id: "grid" }, h("div", { class: "empty", style: "grid-column:1/-1" }, t("loading")));
+  main.append(grid);
+  if (state.products) paintGrid(); else loadProducts().then(function () { paintGrid(true); paintBar(); }).catch(function (e) {
+    grid.replaceChildren(h("div", { class: "empty", style: "grid-column:1/-1" }, errText(e)));
+  });
+}
+function paintGrid(anim) {
+  var grid = $("#grid"); if (!grid) return;
+  painters = [];
+  var q = state.q.trim().toLowerCase();
+  var list = (state.products || []).filter(function (p) {
+    if (state.cat !== "all" && p.category !== state.cat) return false;
+    if (!q) return true;
+    return (pick(p.name) + " " + Object.values(p.name || {}).join(" ")).toLowerCase().indexOf(q) >= 0;
+  });
+  grid.replaceChildren();
+  if (!list.length) { grid.append(h("div", { class: "empty", style: "grid-column:1/-1" }, h("div", { class: "big" }, "🛍️"), t("empty_shop"))); return; }
+  list.forEach(function (p, i) { grid.append(productCard(p, i, anim !== false)); });
+}
+function productCard(p, i, anim) {
+  var ctl = h("div", { class: "ctl" });
+  function paint() {
+    var q = state.cart[p.id] || 0; ctl.replaceChildren();
+    if (p.stock < 1) ctl.append(h("button", { class: "add", disabled: true }, t("soldout")));
+    else if (!q) ctl.append(h("button", { class: "add", onclick: function () { setQty(p.id, 1); } }, "+ " + t("add")));
+    else ctl.append(h("div", { class: "step" },
+      h("button", { "aria-label": "−", onclick: function () { setQty(p.id, q - 1); } }, "−"), h("b", null, q),
+      h("button", { "aria-label": "+", onclick: function () { setQty(p.id, q + 1); }, disabled: q >= Math.min(p.stock, 20) }, "+")));
+  }
+  painters.push(paint); paint();
+  var ph = h("div", { class: "ph" }, p.image_url ? h("img", { src: p.image_url, alt: pick(p.name), loading: "lazy" }) : CAT_ICO[p.category] || "🍿");
+  if (p.stock < 1) ph.append(h("span", { class: "tag out" }, t("soldout")));
+  else if (p.stock <= 5) ph.append(h("span", { class: "tag" }, t("left", { n: p.stock })));
+  return h("article", { class: "card" + (anim ? " anim" : ""), style: "--i:" + Math.min(i, 12) },
+    ph, h("div", { class: "cb" }, h("h3", null, pick(p.name)), h("p", null, pick(p.descr)),
+      h("div", { class: "buy" }, h("span", { class: "price" }, yen(p.price)), ctl)));
+}
+function paintBar() {
+  var bar = $("#cartbar"), n = cartCount(), isStore = !location.hash || location.hash === "#";
+  if (!bar) { bar = h("div", { class: "bar", id: "cartbar" }); document.body.append(bar); }
+  var hb = $("#hbadge"); if (hb) hb.textContent = n;
+  bar.replaceChildren(h("div", null, t("items", { n: n }), " · ", h("b", null, yen(cartTotal()))), h("button", { class: "go", onclick: openCart }, t("view_cart")));
+  bar.classList.toggle("on", n > 0 && isStore && !!state.products);
+}
+
+/* ========= шторка (корзина / оформление) ========= */
+function openSheet(build, live) {
+  closeSheet(true);
+  var ov = h("div", { class: "ov", onclick: function (e) { if (e.target === ov) closeSheet(); } });
+  var box = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" });
+  ov.append(box); document.body.append(ov); document.body.classList.add("lock");
+  state.sheet = { ov: ov, box: box, build: build, live: !!live };
+  build(box); requestAnimationFrame(function () { ov.classList.add("on"); });
+}
+function rebuildSheet() { if (!state.sheet) return; var s = state.sheet; var y = s.box.scrollTop; s.box.replaceChildren(); s.build(s.box); s.box.scrollTop = y; }
+function closeSheet(now) {
+  var s = state.sheet; if (!s) return; state.sheet = null;
+  document.body.classList.remove("lock"); s.ov.classList.remove("on");
+  if (now) s.ov.remove(); else setTimeout(function () { s.ov.remove(); }, 220);
+}
+function sheetHead(title, backFn) {
+  return h("div", { class: "sh" }, backFn ? h("button", { class: "x", "aria-label": t("back"), onclick: backFn }, "←") : null,
+    h("h2", null, title), h("button", { class: "x", "aria-label": "Close", onclick: function () { closeSheet(); } }, "✕"));
+}
+function openCart() { if (cartCount()) openSheet(buildCart, true); }
+function buildCart(box) {
+  box.append(sheetHead(t("cart")));
+  var ids = Object.keys(state.cart);
+  if (!ids.length) { box.append(h("div", { class: "empty" }, h("div", { class: "big" }, "🛒"), t("cart_empty"))); return; }
+  ids.forEach(function (k) {
+    var p = prodById(+k); if (!p) return; var q = state.cart[k];
+    box.append(h("div", { class: "line" },
+      h("div", { class: "th" }, p.image_url ? h("img", { src: p.image_url, alt: "" }) : CAT_ICO[p.category]),
+      h("div", { class: "in" }, h("b", null, pick(p.name)), h("span", null, yen(p.price))),
+      h("div", { class: "step" },
+        h("button", { onclick: function () { setQty(p.id, q - 1); } }, "−"), h("b", null, q),
+        h("button", { onclick: function () { setQty(p.id, q + 1); }, disabled: q >= Math.min(p.stock, 20) }, "+")),
+      h("button", { class: "rm", "aria-label": t("remove"), onclick: function () { setQty(p.id, 0); } }, "✕")));
+  });
+  box.append(h("div", { class: "sum" }, h("span", null, t("total")), h("b", null, yen(cartTotal()))));
+  box.append(h("button", { class: "btn", onclick: function () { openSheet(buildCheckout, false); } }, t("checkout") + " →"));
+}
+var ROOM_RE = /^[0-9A-Za-z-]{1,10}$/;
+function buildCheckout(box) {
+  var co = state.checkout, busy = false;
+  box.append(sheetHead(t("checkout"), function () { openSheet(buildCart, true); }));
+  var lines = h("div");
+  Object.keys(state.cart).forEach(function (k) {
+    var p = prodById(+k); if (!p) return;
+    lines.append(h("div", { class: "line", style: "padding:6px 0" }, h("div", { class: "in" }, h("b", null, pick(p.name)), h("span", { style: "color:var(--mut);font-weight:400" }, yen(p.price) + " × " + state.cart[k])),
+      h("b", null, yen(p.price * state.cart[k]))));
+  });
+  box.append(lines);
+  box.append(h("label", { class: "f", for: "room" }, t("room") + (state.lang === "zh" ? "" : " (房间号)")));
+  var err = h("div", { class: "err", id: "roomerr" });
+  var pays = h("div"), stat = h("div"), payBtn = h("button", { class: "btn", disabled: true });
+  var room = h("input", { id: "room", class: "in-t room", value: co.room, placeholder: t("room_ph"), maxlength: "10", autocomplete: "off", autocapitalize: "characters", inputmode: "text", enterkeyhint: "done",
+    oninput: function (e) { co.room = e.target.value.replace(/\s+/g, ""); if (e.target.value !== co.room) e.target.value = co.room; err.textContent = ""; refresh(); } });
+  box.append(room, err, h("div", { class: "hint" }, t("room_hint")), pays, stat, payBtn, h("div", { class: "safe" }, "🔒 " + t("secure")));
+  function roomOk() { return ROOM_RE.test(co.room); }
+  function refresh() {
+    var ok = roomOk(); pays.replaceChildren();
+    if (ok) {
+      pays.append(h("label", { class: "f" }, t("choose_pay")));
+      pays.append(h("div", { class: "pays" }, [["alipay", alipayLogo], ["wechat", wechatLogo]].map(function (m) {
+        return h("button", { class: "pay " + m[0] + (co.method === m[0] ? " on" : ""), onclick: function () { co.method = m[0]; refresh(); } },
+          m[1](), t(m[0]), h("span", { class: "ck" }, "✓"));
+      })));
+    }
+    stat.replaceChildren();
+    stat.className = "stat";
+    stat.append(
+      h("div", null, h("span", null, t("room")), h("b", null, co.room || "—")),
+      h("div", null, h("span", null, t("method")), h("b", null, co.method ? t(co.method) : t("not_chosen"))),
+      h("div", null, h("span", null, t("pay_status")), h("span", { class: "chipst" }, t("st_pending_payment"))),
+      h("div", null, h("span", null, t("total")), h("b", { style: "color:var(--o);font-size:20px" }, yen(cartTotal()))));
+    payBtn.disabled = busy || !ok || !co.method;
+    payBtn.textContent = busy ? t("paying") : t("pay_now", { amt: yen(cartTotal()) });
+  }
+  payBtn.addEventListener("click", async function () {
+    if (!roomOk()) { err.textContent = t("room_err"); room.focus(); return; }
+    if (!co.method || busy) return;
+    busy = true; refresh();
+    try {
+      var items = Object.keys(state.cart).map(function (k) { return { id: +k, qty: state.cart[k] }; });
+      var r = await db.rpc("shop_create_order", { p_room: co.room, p_items: items });
+      if (r.error) throw r.error;
+      var row = Array.isArray(r.data) ? r.data[0] : r.data;
+      var no = row.order_no, method = co.method;
+      state.cart = {}; saveCart(); try { localStorage.setItem("lastOrder", no); } catch (e) {}
+      closeSheet(true); state.products = null;
+      location.hash = "#order=" + encodeURIComponent(no);
+      await startPayment(no, method);
+    } catch (e) {
+      busy = false; refresh(); toast(errText(e), true);
+      if (/OUT_OF_STOCK|PRODUCT_GONE/.test((e && e.message) || "")) { loadProducts().then(function () { paintAll(); if (state.sheet) rebuildSheet(); }); }
+    }
+  });
+  refresh();
+}
+
+/* ========= платёж (только через сервер, ключей в браузере нет) ========= */
+async function startPayment(no, method) {
+  if (method === "alipay" && IS_WECHAT) { state.qr = { no: no, hint: true }; renderOrderAgain(); return; }
+  var mode = IS_MOBILE ? CFG.WECHAT_MODE : "native";
+  var res, j;
+  try {
+    res = await fetch(CFG.URL + "/functions/v1/pay/create", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_no: no, method: method, wechat_mode: mode }) });
+    j = await res.json().catch(function () { return {}; });
+  } catch (e) { toast(t("err_net"), true); return; }
+  if (!res.ok || !j.type) { toast(errText({ message: j.error || "PROVIDER_ERROR" }), true); return; }
+  if (j.type === "redirect") { location.href = j.url; return; }
+  if (j.type === "qr") { state.qr = { no: no, url: j.url }; renderOrderAgain(); }
+}
+
+/* ========= страница заказа ========= */
+function renderOrderAgain() { var m = $("#view"); if (m && /^#order=/.test(location.hash)) { m.replaceChildren(); stopTimers(); renderOrder(m, decodeURIComponent(location.hash.slice(7))); } }
+function renderOrder(main, no) {
+  var box = h("div", { class: "track" }, h("div", { class: "empty" }, t("loading")));
+  main.append(box);
+  var last = "", cur = null, tickEl = null;
+  function remainText(o) {
+    var left = Math.max(0, new Date(o.created_at).getTime() + 15 * 60000 - Date.now());
+    return Math.floor(left / 60000) + ":" + String(Math.floor(left / 1000) % 60).padStart(2, "0");
+  }
+  function paint(o) {
+    cur = o;
+    var key = JSON.stringify(o) + state.lang + JSON.stringify(state.qr);
+    if (key === last) return; last = key;
+    var unpaid = o.status === "pending_payment", cancelled = o.status === "cancelled", paid = o.pay_status === "paid" && !cancelled;
+    var ico = cancelled ? "🚫" : unpaid ? "⏳" : o.status === "delivered" ? "🎉" : o.status === "ready" ? "📦" : o.status === "preparing" ? "🧑‍🍳" : "✅";
+    var card = h("div", { class: "tcard" },
+      h("div", { class: "bigico" + (paid ? " ok" : "") }, ico),
+      h("h2", null, t("st_" + o.status)),
+      h("p", { class: "sub" }, unpaid ? t("confirming") : paid && o.status === "new" ? t("paid_ok") : ""));
+    if (unpaid) {
+      tickEl = h("b", null, remainText(o));
+      card.append(h("p", { class: "sub" }, t("time_left", { t: "" }).replace(/\s*$/, " "), tickEl));
+    } else tickEl = null;
+    if (!unpaid && !cancelled) {
+      var idx = { new: 0, preparing: 1, ready: 2, delivered: 3 }[o.status];
+      card.append(h("div", { class: "steps" }, ["s_paid", "s_prep", "s_ready", "s_deliv"].map(function (k, i) {
+        return h("div", { class: "stp" + (i <= idx ? " done" : "") }, h("i", null, i <= idx ? "✓" : i + 1), t(k));
+      })));
+    }
+    if (unpaid && state.qr && state.qr.no === no) {
+      if (state.qr.hint) card.append(h("div", { class: "note" }, t("wx_hint"), h("div", null, h("button", { class: "btn sm sec copy", onclick: copyLink }, "🔗 " + t("copy_link")))));
+      if (state.qr.url) {
+        var qrBox = h("div", { class: "qr" }); card.append(h("div", { class: "sub" }, t("scan_qr")), qrBox);
+        drawQR(qrBox, state.qr.url);
+      }
+    }
+    card.append(h("div", { class: "stat" },
+      h("div", null, h("span", null, t("order_no")), h("b", null, o.order_no)),
+      h("div", null, h("span", null, t("room")), h("b", null, o.room)),
+      h("div", null, h("span", null, t("method")), h("b", null, o.pay_method ? t(o.pay_method) : "—")),
+      h("div", null, h("span", null, t("pay_status")), h("span", { class: "chipst " + (paid ? "ok" : cancelled ? "bad" : "") }, paid ? t("s_paid") : cancelled ? t("st_cancelled") : t("st_pending_payment")))));
+    (o.items || []).forEach(function (i) {
+      card.append(h("div", { class: "line", style: "padding:7px 0" }, h("div", { class: "in" }, h("b", null, pick(i.name))), h("span", { style: "color:var(--mut)" }, yen(i.price) + " × " + i.qty)));
+    });
+    card.append(h("div", { class: "sum" }, h("span", null, t("total")), h("b", null, yen(o.total))));
+    if (unpaid) {
+      card.append(h("label", { class: "f" }, t("choose_pay")), h("div", { class: "pays" }, [["alipay", alipayLogo], ["wechat", wechatLogo]].map(function (m) {
+        return h("button", { class: "pay " + m[0], onclick: function () { state.qr = null; startPayment(no, m[0]); } }, m[1](), t(m[0]));
+      })));
+      card.append(h("div", { style: "height:10px" }), h("button", { class: "btn sec", onclick: async function () {
+        var r = await db.rpc("shop_cancel_unpaid", { p_no: no }); if (r.error) return toast(errText(r.error), true); poll();
+      } }, t("cancel_order")));
+    } else card.append(h("button", { class: "btn sec", onclick: function () { location.hash = ""; } }, t("back_shop")));
+    box.replaceChildren(card);
+  }
+  function copyLink() {
+    var url = location.href;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(t("copied")); }, function () { prompt("", url); }); else prompt("", url);
+  }
+  async function poll() {
+    var r = await db.rpc("shop_get_order", { p_no: no });
+    if (r.error) { if (!cur) box.replaceChildren(h("div", { class: "empty" }, errText(r.error))); return; }
+    var o = Array.isArray(r.data) ? r.data[0] : r.data;
+    if (!o) { box.replaceChildren(h("div", { class: "empty" }, h("div", { class: "big" }, "🔍"), t("not_found"), h("div", { style: "height:14px" }), h("button", { class: "btn sec", onclick: function () { location.hash = ""; } }, t("back_shop")))); return; }
+    paint(o);
+  }
+  poll();
+  state.timers.push(setInterval(function () {
+    if (cur && (cur.status === "delivered" || cur.status === "cancelled")) return;
+    poll();
+  }, 4000));
+  state.timers.push(setInterval(function () { if (tickEl && cur) tickEl.textContent = remainText(cur); }, 1000));
+}
+function drawQR(target, text) {
+  function go() { try { var q = window.qrcode(0, "M"); q.addData(text); q.make(); target.innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { target.textContent = text; } }
+  if (window.qrcode) return go();
+  var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"; s.onload = go;
+  s.onerror = function () { target.append(h("a", { href: text }, text)); }; document.head.appendChild(s);
+}
+
+/* ========= АДМИНКА ========= */
+var adm = { tab: "products", filter: "open", orders: [], known: null, products: [], ok: false };
+async function renderAdmin(main) {
+  main.append(h("div", { class: "empty" }, t("loading")));
+  var s = await db.auth.getSession(); var session = s && s.data && s.data.session;
+  main.replaceChildren();
+  if (!session) return adminLogin(main);
+  var chk = await db.rpc("is_shop_admin");
+  if (chk.error || chk.data !== true) {
+    main.append(h("div", { class: "empty" }, h("div", { class: "big" }, "🔒"), t("no_access"), h("div", { style: "height:14px" }),
+      h("button", { class: "btn sec sm", onclick: async function () { await db.auth.signOut(); render(); } }, t("logout"))));
+    return;
+  }
+  adm.ok = true;
+  var body = h("div");
+  var tabs = h("div", { class: "tabs" }, ["products", "orders", "stats"].map(function (k) {
+    return h("button", { class: "chip" + (adm.tab === k ? " on" : ""), onclick: function () { adm.tab = k; render(); } }, t("tab_" + k));
+  }));
+  main.append(h("div", { class: "sh", style: "margin-top:14px" }, h("h2", null, "🦊 " + t("adm_title")),
+    h("button", { class: "pill", onclick: async function () { await db.auth.signOut(); render(); } }, t("logout"))), tabs, body);
+  if (adm.tab === "products") adminProducts(body);
+  else if (adm.tab === "orders") adminOrders(body);
+  else adminStats(body);
+}
+function adminLogin(main) {
+  var e = h("input", { class: "in-t", type: "email", autocomplete: "username", placeholder: t("email") });
+  var p = h("input", { class: "in-t", type: "password", autocomplete: "current-password", placeholder: t("password") });
+  var go = async function () {
+    var r = await db.auth.signInWithPassword({ email: e.value.trim(), password: p.value });
+    if (r.error) toast(r.error.message, true); else render();
+  };
+  p.addEventListener("keydown", function (ev) { if (ev.key === "Enter") go(); });
+  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🔐 " + t("adm_title")), h("div", { style: "height:10px" }), e, h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), h("button", { class: "btn", onclick: go }, t("login")))));
+}
+
+/* --- фото: сжатие на устройстве --- */
+function shrink(file) {
+  return new Promise(function (res, rej) {
+    var im = new Image(), u = URL.createObjectURL(file);
+    im.onload = function () {
+      var k = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); c.toBlob(function (b) { b ? res(b) : rej(new Error("blob")); }, "image/jpeg", 0.82);
+    };
+    im.onerror = function () { rej(new Error("image")); }; im.src = u;
+  });
+}
+function imgPath(url) { var m = (url || "").match(/\/product-images\/(.+?)(\?|$)/); return m ? decodeURIComponent(m[1]) : null; }
+
+async function adminProducts(body) {
+  body.append(h("button", { class: "btn", onclick: function () { productForm(null); } }, "＋ " + t("add_product")), h("div", { style: "height:12px" }));
+  var list = h("div", null, h("div", { class: "empty" }, t("loading"))); body.append(list);
+  var r = await db.from("shop_products").select("*").order("id", { ascending: false });
+  if (r.error) { list.replaceChildren(h("div", { class: "empty" }, errText(r.error))); return; }
+  adm.products = r.data; list.replaceChildren();
+  if (!r.data.length) list.append(h("div", { class: "empty" }, h("div", { class: "big" }, "📦"), t("empty_shop")));
+  r.data.forEach(function (p) {
+    var pr = h("input", { class: "mini", type: "number", step: "0.01", min: "0", value: p.price, inputmode: "decimal", "aria-label": t("price") });
+    var st = h("input", { class: "mini", type: "number", step: "1", min: "0", value: p.stock, inputmode: "numeric", "aria-label": t("stock") });
+    var sv = h("button", { class: "btn sm", onclick: async function () {
+      var price = Number(pr.value), stock = parseInt(st.value, 10);
+      if (!(price >= 0) || pr.value === "" || !(stock >= 0)) return toast(t("price_req"), true);
+      var u = await db.from("shop_products").update({ price: price, stock: stock }).eq("id", p.id);
+      if (u.error) toast(u.error.message, true); else toast(t("saved"));
+    } }, t("save"));
+    list.append(h("div", { class: "acard" + (p.active ? "" : " off") },
+      h("div", { class: "arow" }, h("div", { class: "th" }, p.image_url ? h("img", { src: p.image_url, alt: "" }) : CAT_ICO[p.category]),
+        h("div", { class: "in" }, h("b", null, pick(p.name) || "—"), h("span", { class: "lbl" }, CAT_ICO[p.category] + " " + t("cat_" + p.category) + (p.active ? "" : " · off")))),
+      h("div", { class: "acts" }, h("span", { class: "lbl" }, "¥"), pr, h("span", { class: "lbl" }, t("stock")), st, sv,
+        h("button", { class: "btn sm sec", onclick: function () { productForm(p); } }, "✎ " + t("edit")),
+        h("button", { class: "btn sm sec", style: "color:#ff8a76", onclick: async function () {
+          if (!confirm(t("confirm_delete"))) return;
+          var d = await db.from("shop_products").delete().eq("id", p.id);
+          if (d.error) return toast(d.error.message, true);
+          var path = imgPath(p.image_url); if (path) db.storage.from("product-images").remove([path]);
+          render();
+        } }, "🗑 " + t("del")))));
+  });
+}
+
+function productForm(p) {
+  var f = { image: p ? p.image_url : null, blob: null, removed: false };
+  openSheet(function (box) {
+    box.append(sheetHead(p ? t("edit") : t("add_product")));
+    var pv = h("div", { class: "pv" }, f.blob || f.image ? h("img", { src: f.blob ? URL.createObjectURL(f.blob) : f.image, alt: "" }) : "📷");
+    var rmBtn = h("button", { class: "btn sm sec", type: "button", onclick: function () { f.blob = null; f.image = null; f.removed = true; showPv(); } }, t("rm_photo"));
+    function showPv() {
+      pv.replaceChildren();
+      if (f.blob || f.image) pv.append(h("img", { src: f.blob ? URL.createObjectURL(f.blob) : f.image, alt: "" })); else pv.append("📷");
+      rmBtn.style.display = (f.blob || f.image) ? "" : "none";
+    }
+    function pickFile(capture) {
+      var inp = h("input", { type: "file", accept: "image/*", style: "display:none" });
+      if (capture) inp.setAttribute("capture", "environment");
+      inp.addEventListener("change", async function () {
+        if (!inp.files[0]) return;
+        try { f.blob = await shrink(inp.files[0]); f.removed = false; showPv(); } catch (e) { toast(t("err_generic"), true); }
+      });
+      document.body.append(inp); inp.click(); setTimeout(function () { inp.remove(); }, 60000);
+    }
+    box.append(h("label", { class: "f" }, t("photo")),
+      h("div", { class: "photo" }, pv, h("div", { class: "col" },
+        h("button", { class: "btn sm", type: "button", onclick: function () { pickFile(false); } }, "🖼 " + t("gallery")),
+        h("button", { class: "btn sm ora", type: "button", onclick: function () { pickFile(true); } }, "📷 " + t("camera")),
+        rmBtn)));
+    showPv();
+    var cat = h("select", { class: "in-t" }, CATS.map(function (c) { return h("option", { value: c, selected: p && p.category === c }, CAT_ICO[c] + " " + t("cat_" + c)); }));
+    var price = h("input", { class: "in-t", type: "number", step: "0.01", min: "0", inputmode: "decimal", value: p ? p.price : "" });
+    var stock = h("input", { class: "in-t", type: "number", step: "1", min: "0", inputmode: "numeric", value: p ? p.stock : "" });
+    var act = h("input", { type: "checkbox", checked: p ? p.active : true });
+    var names = {}, descs = {};
+    LANGS.forEach(function (c) {
+      names[c] = h("input", { class: "in-t", value: p && p.name ? p.name[c] || "" : "", placeholder: LNAME[c] });
+      descs[c] = h("textarea", { class: "in-t", placeholder: LNAME[c] }, p && p.descr ? p.descr[c] || "" : "");
+    });
+    box.append(h("label", { class: "f" }, t("category")), cat,
+      h("label", { class: "f" }, t("pname") + " (" + LNAME.zh + ")"), names.zh,
+      h("label", { class: "f" }, t("pdescr") + " (" + LNAME.zh + ")"), descs.zh,
+      h("div", { class: "two" }, h("div", null, h("label", { class: "f" }, t("price")), price), h("div", null, h("label", { class: "f" }, t("stock")), stock)),
+      h("label", { class: "lg", style: "margin-top:12px" }, act, t("active")));
+    var more = h("details", null, h("summary", null, t("translations")));
+    LANGS.slice(1).forEach(function (c) {
+      more.append(h("div", { class: "lg", style: "margin-top:12px" }, flag(c), h("b", null, LNAME[c])), names[c], h("div", { style: "height:6px" }), descs[c]);
+    });
+    box.append(more, h("div", { style: "height:14px" }));
+    var saveBtn = h("button", { class: "btn", onclick: async function () {
+      var nm = {}, ds = {}, any = false;
+      LANGS.forEach(function (c) { var v = names[c].value.trim(); if (v) { nm[c] = v; any = true; } var d = descs[c].value.trim(); if (d) ds[c] = d; });
+      if (!any) return toast(t("name_req"), true);
+      var pr = Number(price.value), sk = parseInt(stock.value, 10);
+      if (price.value === "" || !(pr >= 0) || stock.value === "" || !(sk >= 0)) return toast(t("price_req"), true);
+      saveBtn.disabled = true; saveBtn.textContent = t("uploading");
+      try {
+        var url = f.removed ? null : f.image, oldPath = p ? imgPath(p.image_url) : null;
+        if (f.blob) {
+          var path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
+          var up = await db.storage.from("product-images").upload(path, f.blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+          if (up.error) throw up.error;
+          url = db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+        }
+        var row = { category: cat.value, name: nm, descr: ds, price: pr, stock: sk, active: act.checked, image_url: url };
+        var q = p ? db.from("shop_products").update(row).eq("id", p.id) : db.from("shop_products").insert(row);
+        var r = await q; if (r.error) throw r.error;
+        if (oldPath && url !== p.image_url) db.storage.from("product-images").remove([oldPath]);
+        toast(t("saved")); closeSheet(); render();
+      } catch (e) { saveBtn.disabled = false; saveBtn.textContent = t("save"); toast((e && e.message) || t("err_generic"), true); }
+    } }, t("save"));
+    box.append(saveBtn);
+  }, false);
+}
+
+async function adminOrders(body) {
+  var filters = ["open", "delivered", "cancelled", "unpaid", "all"];
+  var fbar = h("div", { class: "cats" }, filters.map(function (k) {
+    return h("button", { class: "chip" + (adm.filter === k ? " on" : ""), onclick: function () { adm.filter = k; render(); } },
+      { open: t("f_open"), delivered: t("st_delivered"), cancelled: t("st_cancelled"), unpaid: t("f_unpaid"), all: t("all") }[k]);
+  }));
+  var list = h("div", null, h("div", { class: "empty" }, t("loading")));
+  body.append(fbar, list);
+  async function load(first) {
+    var r = await db.from("shop_orders").select("*").order("id", { ascending: false }).limit(200);
+    if (r.error) { list.replaceChildren(h("div", { class: "empty" }, errText(r.error))); return; }
+    var ids = r.data.filter(function (o) { return o.pay_status === "paid"; }).map(function (o) { return o.id; });
+    if (adm.known && ids.some(function (id) { return adm.known.indexOf(id) < 0; })) { toast("🔔 " + t("new_paid")); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} }
+    adm.known = ids; adm.orders = r.data; paint();
+  }
+  function paint() {
+    var f = adm.filter, rows = adm.orders.filter(function (o) {
+      if (f === "all") return true;
+      if (f === "open") return ["new", "preparing", "ready"].indexOf(o.status) >= 0;
+      if (f === "unpaid") return o.status === "pending_payment";
+      return o.status === f;
+    });
+    list.replaceChildren();
+    if (!rows.length) { list.append(h("div", { class: "empty" }, h("div", { class: "big" }, "🧾"), t("no_orders"))); return; }
+    rows.forEach(function (o) {
+      var next = { new: "preparing", preparing: "ready", ready: "delivered" }[o.status];
+      var refund = o.status === "cancelled" && o.pay_status === "paid";
+      list.append(h("div", { class: "acard" },
+        h("div", { class: "arow" }, h("span", { class: "big-room" }, o.room),
+          h("div", { class: "in" }, h("b", null, o.order_no), h("span", { class: "lbl" }, fmtTime(o.created_at) + (o.pay_method ? " · " + t(o.pay_method) : ""))),
+          h("b", { style: "color:var(--o);font-size:20px" }, yen(o.total))),
+        h("div", { style: "margin:8px 0" }, (o.items || []).map(function (i) { return h("div", null, pick(i.name), " × ", h("b", null, i.qty)); })),
+        h("div", { class: "acts" }, h("span", { class: "chipst " + (o.pay_status === "paid" && o.status !== "cancelled" ? "ok" : o.status === "cancelled" ? "bad" : "") }, t("st_" + o.status)),
+          refund ? h("span", { class: "chipst bad" }, t("refund_due")) : null,
+          next ? h("button", { class: "btn sm", onclick: async function () {
+            var u = await db.from("shop_orders").update({ status: next }).eq("id", o.id); if (u.error) toast(u.error.message, true); else load();
+          } }, t("act_" + next)) : null,
+          (o.status === "new" || o.status === "preparing" || o.status === "ready" || o.status === "pending_payment") ? h("button", { class: "btn sm sec", style: "color:#ff8a76", onclick: async function () {
+            if (o.pay_status === "paid" && !confirm(t("cancel_paid_warn"))) return;
+            var u = await db.rpc("shop_admin_cancel", { p_no: o.order_no }); if (u.error) toast(u.error.message, true); else load();
+          } }, t("cancel")) : null)));
+    });
+  }
+  await load(true);
+  state.timers.push(setInterval(load, 6000));
+}
+
+async function adminStats(body) {
+  body.append(h("div", { class: "empty" }, t("loading")));
+  var r = await db.rpc("shop_stats"); body.replaceChildren();
+  if (r.error) { body.append(h("div", { class: "empty" }, errText(r.error))); return; }
+  var s = r.data;
+  body.append(h("div", { class: "tiles" },
+    h("div", { class: "tile" }, h("span", null, t("rev_total")), h("b", null, yen(s.revenue_total))),
+    h("div", { class: "tile o" }, h("span", null, t("rev_today")), h("b", null, yen(s.revenue_today))),
+    h("div", { class: "tile" }, h("span", null, t("orders_paid")), h("b", null, s.orders_paid)),
+    h("div", { class: "tile o" }, h("span", null, t("orders_open")), h("b", null, s.orders_open))));
+  var days = [], map = {}; (s.by_day || []).forEach(function (d) { map[d.d] = d; });
+  for (var i = 13; i >= 0; i--) { var dt = new Date(Date.now() + 8 * 3600000 - i * 86400000).toISOString().slice(0, 10); days.push({ d: dt, sum: map[dt] ? Number(map[dt].sum) : 0 }); }
+  var max = Math.max.apply(null, days.map(function (d) { return d.sum; }).concat([1]));
+  body.append(h("h3", null, t("last14")),
+    h("div", { class: "bars", role: "img", "aria-label": t("last14") }, days.map(function (d) { return h("div", { style: "height:" + Math.max(2, d.sum / max * 120) + "px", title: d.d + ": " + yen(d.sum) }, d.sum ? h("span", null, Math.round(d.sum)) : null); })),
+    h("div", { class: "bl" }, days.map(function (d) { return h("span", null, d.d.slice(8)); })),
+    h("h3", null, t("top")));
+  (s.top || []).forEach(function (x, i) {
+    body.append(h("div", { class: "line" }, h("b", { style: "width:24px;color:var(--o)" }, i + 1), h("div", { class: "in" }, h("b", null, pick(x.name))), h("span", { style: "color:var(--mut)" }, x.qty + " " + t("sold") + " · " + yen(x.sum))));
+  });
+}
+
+/* ========= старт ========= */
+document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang;
+document.title = state.lang === "zh" ? "Fox 宿舍小卖部" : "Fox " + t("brand_sub");
+render();
+}
 </script>
 </body>
 </html>
