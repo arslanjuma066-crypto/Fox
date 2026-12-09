@@ -824,11 +824,24 @@ async function renderAdmin(main) {
 }
 function adminLogin(main) {
   var e = h("input", { class: "in-t", type: "text", autocomplete: "username", autocapitalize: "none", spellcheck: "false", placeholder: t("username") });
+  e.value = "Arslan5679";
   var p = h("input", { class: "in-t", type: "password", autocomplete: "current-password", placeholder: t("password") });
   var go = async function () {
     var u = e.value.trim().toLowerCase(), mail = u.indexOf("@") > 0 ? u : u + "@foxshop.app";
     var r = await db.auth.signInWithPassword({ email: mail, password: p.value });
-    if (r.error) toast(r.error.message, true); else render();
+    if (!r.error) return render();
+    if (/invalid login/i.test(r.error.message)) {
+      /* аккаунта нет или пароль неверный: пробуем создать автоматически */
+      if (p.value.length < 8) return toast(t("pw_short"), true);
+      var c = await db.auth.signUp({ email: mail, password: p.value });
+      if (c.error) return toast(c.error.message, true);
+      if (c.data && c.data.session) return render();
+      if (c.data && c.data.user && c.data.user.identities && c.data.user.identities.length === 0)
+        return toast("Аккаунт уже есть, но пароль неверный", true);
+      return toast("Аккаунт создан, но не подтверждён: в Supabase выключите «Confirm email»", true);
+    }
+    if (/confirm/i.test(r.error.message)) return toast("В Supabase выключите «Confirm email» (Authentication → Providers → Email)", true);
+    toast(r.error.message, true);
   };
   p.addEventListener("keydown", function (ev) { if (ev.key === "Enter") go(); });
   var create = async function () {
