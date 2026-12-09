@@ -841,17 +841,14 @@ async function renderAdmin(main) {
   else adminStats(body);
 }
 function adminLogin(main) {
-  var e = h("input", { class: "in-t", type: "text", autocomplete: "username", autocapitalize: "none", spellcheck: "false", placeholder: t("username") });
-  e.value = "Ares2013";
   var p = h("input", { class: "in-t", type: "password", autocomplete: "current-password", placeholder: t("password") });
   var go = async function () {
-    var u = e.value.trim().toLowerCase(), mail = u.indexOf("@") > 0 ? u : u + "@foxshop.app";
-    var r = await db.auth.signInWithPassword({ email: mail, password: p.value });
+    var r = await db.auth.signInWithPassword({ email: "ares2013@foxshop.app", password: p.value });
     if (r.error) return toast(/invalid/i.test(r.error.message) ? t("g_wrong") : r.error.message, true);
     render();
   };
   p.addEventListener("keydown", function (ev) { if (ev.key === "Enter") go(); });
-  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🔐 " + t("adm_title")), h("div", { style: "height:10px" }), e, h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), h("button", { class: "btn", onclick: go }, t("login")))));
+  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🔐 " + t("adm_title")), h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), h("button", { class: "btn", onclick: go }, t("login")))));
 }
 function changePassword() {
   var np = h("input", { class: "in-t", type: "password", autocomplete: "new-password", placeholder: t("new_pw") });
