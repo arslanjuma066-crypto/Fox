@@ -325,6 +325,11 @@ var S = {
  /* admin */
  adm_title: ["管理后台","Admin","Админка","Yönetim","Admin"],
  login: ["登录","Log in","Войти","Giriş","Girmek"],
+ username: ["用户名","Username","Имя пользователя","Kullanıcı adı","Ulanyjy ady"],
+ create_pw: ["首次使用：创建密码","First time: create password","Первый вход: создать пароль","İlk kullanım: şifre oluştur","Ilkinji gezek: parol döret"],
+ pw_short: ["密码至少8位","Password must be at least 8 characters","Пароль не короче 8 символов","Şifre en az 8 karakter olmalı","Parol azyndan 8 belgi bolmaly"],
+ pw_taken: ["该管理员账号已创建，请直接登录","Admin account already exists — just log in","Админ уже создан — просто войдите","Yönetici zaten oluşturulmuş, giriş yapın","Admin eýýäm döredilen, diňe giriň"],
+ pw_confirm_off: ["Supabase 需要关闭“Confirm email”（见说明）","Turn off “Confirm email” in Supabase (see instructions)","В Supabase нужно выключить «Confirm email» (см. инструкцию)","Supabase’de “Confirm email” kapatılmalı","Supabase-de “Confirm email” öçüriň"],
  email: ["邮箱","Email","Email","E-posta","E-poçta"],
  password: ["密码","Password","Пароль","Şifre","Parol"],
  logout: ["退出","Log out","Выйти","Çıkış","Çykmak"],
@@ -376,6 +381,7 @@ var CAT_ICO = { drinks: "🥤", chips: "🍟", noodles: "🍜", candy: "🍬", b
 var state = { lang: "zh", products: null, cat: "all", q: "", cart: {}, sheet: null, checkout: { room: "", method: null }, timers: [], qr: null, user: null };
 try { var sl = localStorage.getItem("lang"); if (LANGS.indexOf(sl) >= 0) state.lang = sl; } catch (e) {}
 try { state.cart = JSON.parse(localStorage.getItem("cart") || "{}") || {}; } catch (e) { state.cart = {}; }
+try { var sr = localStorage.getItem("room"); if (sr && /^[0-9A-Za-z-]{1,10}$/.test(sr)) state.checkout.room = sr; } catch (e) {}
 function LI() { return LANGS.indexOf(state.lang); }
 function t(k, v) {
   var s = (S[k] || [k])[LI()] || S[k][1] || k;
@@ -683,6 +689,7 @@ function buildCheckout(box) {
       if (r.error) throw r.error;
       var row = Array.isArray(r.data) ? r.data[0] : r.data;
       var no = row.order_no, method = co.method;
+      try { localStorage.setItem("room", co.room); } catch (e) {}
       state.cart = {}; saveCart(); try { localStorage.setItem("lastOrder", no); } catch (e) {}
       closeSheet(true); state.products = null;
       location.hash = "#order=" + encodeURIComponent(no);
@@ -816,14 +823,25 @@ async function renderAdmin(main) {
   else adminStats(body);
 }
 function adminLogin(main) {
-  var e = h("input", { class: "in-t", type: "email", autocomplete: "username", placeholder: t("email") });
+  var e = h("input", { class: "in-t", type: "text", autocomplete: "username", autocapitalize: "none", spellcheck: "false", placeholder: t("username") });
   var p = h("input", { class: "in-t", type: "password", autocomplete: "current-password", placeholder: t("password") });
   var go = async function () {
-    var r = await db.auth.signInWithPassword({ email: e.value.trim(), password: p.value });
+    var u = e.value.trim().toLowerCase(), mail = u.indexOf("@") > 0 ? u : u + "@foxshop.app";
+    var r = await db.auth.signInWithPassword({ email: mail, password: p.value });
     if (r.error) toast(r.error.message, true); else render();
   };
   p.addEventListener("keydown", function (ev) { if (ev.key === "Enter") go(); });
-  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🔐 " + t("adm_title")), h("div", { style: "height:10px" }), e, h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), h("button", { class: "btn", onclick: go }, t("login")))));
+  var create = async function () {
+    var u = e.value.trim().toLowerCase(), mail = u.indexOf("@") > 0 ? u : u + "@foxshop.app";
+    if (!u) return e.focus();
+    if (p.value.length < 8) return toast(t("pw_short"), true);
+    var r = await db.auth.signUp({ email: mail, password: p.value });
+    if (r.error) return toast(/registered|exists/i.test(r.error.message) ? t("pw_taken") : r.error.message, true);
+    if (r.data && r.data.session) render();
+    else if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) toast(t("pw_taken"), true);
+    else toast(t("pw_confirm_off"), true);
+  };
+  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🔐 " + t("adm_title")), h("div", { style: "height:10px" }), e, h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), h("button", { class: "btn", onclick: go }, t("login")), h("div", { style: "height:10px" }), h("button", { class: "btn sec", onclick: create }, "✨ " + t("create_pw")))));
 }
 
 /* --- фото: сжатие на устройстве --- */
