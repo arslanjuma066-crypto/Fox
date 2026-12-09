@@ -229,6 +229,7 @@ var CFG = {
 function boot() {
 "use strict";
 var db = supabase.createClient(CFG.URL, CFG.KEY);
+var authed = false, authReady = false;
 
 /* ========= ЯЗЫКИ ========= */
 var LANGS = ["zh", "en", "ru", "tr", "tk"];
@@ -333,6 +334,18 @@ var S = {
  email: ["邮箱","Email","Email","E-posta","E-poçta"],
  password: ["密码","Password","Пароль","Şifre","Parol"],
  logout: ["退出","Log out","Выйти","Çıkış","Çykmak"],
+ g_title: ["欢迎","Welcome","Добро пожаловать","Hoş geldiniz","Hoş geldiňiz"],
+ g_reg: ["注册","Sign up","Регистрация","Kayıt ol","Hasap döret"],
+ g_login: ["登录","Log in","Вход","Giriş","Giriş"],
+ g_name: ["名字","Name","Имя","Ad","Ady"],
+ g_pw_short: ["密码至少6位","Password: at least 6 characters","Пароль не короче 6 символов","Şifre en az 6 karakter","Parol azyndan 6 belgi"],
+ g_name_bad: ["名字只能用字母和数字","Name: letters and digits only","Имя: только буквы и цифры","Ad: yalnız harf we san","Ady: diňe harp we san"],
+ g_exists: ["该名字已被使用","This name is taken","Это имя уже занято","Bu ad alınmış","Bu ad eýýäm ulanylýar"],
+ g_wrong: ["名字或密码错误","Wrong name or password","Неверное имя или пароль","Ad veya şifre yanlış","Ady ýa-da parol nädogry"],
+ chg_pw: ["修改密码","Change password","Сменить пароль","Şifre değiştir","Paroly üýtget"],
+ new_pw: ["新密码","New password","Новый пароль","Yeni şifre","Täze parol"],
+ pw_done: ["密码已修改","Password changed","Пароль изменён","Şifre değiştirildi","Parol üýtgedildi"],
+ save: ["保存","Save","Сохранить","Kaydet","Ýatda sakla"],
  no_access: ["此账号没有管理员权限","This account is not an admin","У этого аккаунта нет прав администратора","Bu hesap yönetici değil","Bu hasabyň admin hukugy ýok"],
  tab_products: ["商品","Products","Товары","Ürünler","Harytlar"],
  tab_orders: ["订单","Orders","Заказы","Siparişler","Sargytlar"],
@@ -495,7 +508,8 @@ function header() {
   var cartBtn = h("button", { class: "pill cartbtn", onclick: function () { if (cartCount()) openCart(); } }, "🛒 ", t("cart"), h("span", { class: "badge", id: "hbadge" }, cartCount()));
   return h("header", { class: "top" }, h("div", { class: "wrap" },
     h("div", { class: "brand", onclick: function () { location.hash = ""; }, role: "link", tabindex: "0" }, h("i", null, "🦊"), "Fox", h("small", null, t("brand_sub"))),
-    h("div", { class: "sp" }), cartBtn, wrap));
+    h("div", { class: "sp" }), cartBtn, wrap,
+    (authed && location.hash !== "#admin") ? h("button", { class: "pill", onclick: async function () { await db.auth.signOut(); } }, t("logout")) : null));
 }
 function setLang(c) {
   state.lang = c; try { localStorage.setItem("lang", c); } catch (e) {}
@@ -512,6 +526,8 @@ function render() {
   var main = h("main", { class: "wrap", id: "view" }); app.append(main);
   var hs = location.hash, m;
   if (hs === "#admin") renderAdmin(main);
+  else if (!authReady) main.append(h("div", { class: "empty" }, t("loading")));
+  else if (!authed) renderGate(main);
   else if ((m = hs.match(/^#order=(.+)$/))) renderOrder(main, decodeURIComponent(m[1]));
   else renderStore(main);
   app.append(h("footer", null, h("div", null, t("contact"), ": ", CFG.PHONES.map(function (p, i) { return [i ? " · " : "", h("a", { href: "tel:" + p }, p)]; }))));
@@ -817,7 +833,9 @@ async function renderAdmin(main) {
     return h("button", { class: "chip" + (adm.tab === k ? " on" : ""), onclick: function () { adm.tab = k; render(); } }, t("tab_" + k));
   }));
   main.append(h("div", { class: "sh", style: "margin-top:14px" }, h("h2", null, "🦊 " + t("adm_title")),
-    h("button", { class: "pill", onclick: async function () { await db.auth.signOut(); render(); } }, t("logout"))), tabs, body);
+    h("div", { style: "display:flex;gap:8px" },
+      h("button", { class: "pill", onclick: function () { if (!$("#chgpw")) { var b = changePassword(); b.id = "chgpw"; tabs.before(b); } } }, "🔑 " + t("chg_pw")),
+      h("button", { class: "pill", onclick: async function () { await db.auth.signOut(); render(); } }, t("logout")))), tabs, body);
   if (adm.tab === "products") adminProducts(body);
   else if (adm.tab === "orders") adminOrders(body);
   else adminStats(body);
@@ -829,32 +847,22 @@ function adminLogin(main) {
   var go = async function () {
     var u = e.value.trim().toLowerCase(), mail = u.indexOf("@") > 0 ? u : u + "@foxshop.app";
     var r = await db.auth.signInWithPassword({ email: mail, password: p.value });
-    if (!r.error) return render();
-    if (/invalid login/i.test(r.error.message)) {
-      /* аккаунта нет или пароль неверный: пробуем создать автоматически */
-      if (p.value.length < 8) return toast(t("pw_short"), true);
-      var c = await db.auth.signUp({ email: mail, password: p.value });
-      if (c.error) return toast(c.error.message, true);
-      if (c.data && c.data.session) return render();
-      if (c.data && c.data.user && c.data.user.identities && c.data.user.identities.length === 0)
-        return toast("Аккаунт уже есть, но пароль неверный", true);
-      return toast("Аккаунт создан, но не подтверждён: в Supabase выключите «Confirm email»", true);
-    }
-    if (/confirm/i.test(r.error.message)) return toast("В Supabase выключите «Confirm email» (Authentication → Providers → Email)", true);
-    toast(r.error.message, true);
+    if (r.error) return toast(/invalid/i.test(r.error.message) ? t("g_wrong") : r.error.message, true);
+    render();
   };
   p.addEventListener("keydown", function (ev) { if (ev.key === "Enter") go(); });
-  var create = async function () {
-    var u = e.value.trim().toLowerCase(), mail = u.indexOf("@") > 0 ? u : u + "@foxshop.app";
-    if (!u) return e.focus();
-    if (p.value.length < 8) return toast(t("pw_short"), true);
-    var r = await db.auth.signUp({ email: mail, password: p.value });
-    if (r.error) return toast(/registered|exists/i.test(r.error.message) ? t("pw_taken") : r.error.message, true);
-    if (r.data && r.data.session) render();
-    else if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) toast(t("pw_taken"), true);
-    else toast(t("pw_confirm_off"), true);
-  };
-  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🔐 " + t("adm_title")), h("div", { style: "height:10px" }), e, h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), h("button", { class: "btn", onclick: go }, t("login")), h("div", { style: "height:10px" }), h("button", { class: "btn sec", onclick: create }, "✨ " + t("create_pw")))));
+  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🔐 " + t("adm_title")), h("div", { style: "height:10px" }), e, h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), h("button", { class: "btn", onclick: go }, t("login")))));
+}
+function changePassword() {
+  var np = h("input", { class: "in-t", type: "password", autocomplete: "new-password", placeholder: t("new_pw") });
+  var box = h("div", { class: "tcard", style: "margin-top:12px" }, h("h3", null, t("chg_pw")), h("div", { style: "height:8px" }), np, h("div", { style: "height:10px" }),
+    h("button", { class: "btn", onclick: async function () {
+      if (np.value.length < 8) return toast(t("pw_short"), true);
+      var r = await db.auth.updateUser({ password: np.value });
+      if (r.error) return toast(r.error.message, true);
+      toast(t("pw_done")); box.remove();
+    } }, t("save")));
+  return box;
 }
 
 /* --- фото: сжатие на устройстве --- */
@@ -1042,6 +1050,54 @@ async function adminStats(body) {
     body.append(h("div", { class: "line" }, h("b", { style: "width:24px;color:var(--o)" }, i + 1), h("div", { class: "in" }, h("b", null, pick(x.name))), h("span", { style: "color:var(--mut)" }, x.qty + " " + t("sold") + " · " + yen(x.sum))));
   });
 }
+
+/* ========= вход / регистрация клиента (имя + пароль, сессия сохраняется) ========= */
+function gateMail(name) { return name.trim().toLowerCase() + "@foxshop.app"; }
+function renderGate(main) {
+  var mode = "reg";
+  var n = h("input", { class: "in-t", type: "text", autocomplete: "username", autocapitalize: "none", spellcheck: "false", placeholder: t("g_name") });
+  var p = h("input", { class: "in-t", type: "password", autocomplete: "current-password", placeholder: t("password") });
+  var tabReg = h("button", { class: "chip on", onclick: function () { setMode("reg"); } }, t("g_reg"));
+  var tabLog = h("button", { class: "chip", onclick: function () { setMode("login"); } }, t("g_login"));
+  var go = h("button", { class: "btn" }, t("g_reg"));
+  function setMode(m) {
+    mode = m; tabReg.classList.toggle("on", m === "reg"); tabLog.classList.toggle("on", m === "login");
+    go.textContent = m === "reg" ? t("g_reg") : t("g_login");
+    p.autocomplete = m === "reg" ? "new-password" : "current-password";
+  }
+  var busy = false;
+  async function submit() {
+    if (busy) return;
+    var name = n.value.trim();
+    if (!/^[A-Za-z0-9_]{2,30}$/.test(name)) return toast(t("g_name_bad"), true);
+    if (p.value.length < 6) return toast(t("g_pw_short"), true);
+    busy = true;
+    try {
+      var r;
+      if (mode === "reg") {
+        r = await db.auth.signUp({ email: gateMail(name), password: p.value });
+        if (r.error) return toast(/registered|exists/i.test(r.error.message) ? t("g_exists") : r.error.message, true);
+        if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return toast(t("g_exists"), true);
+        if (!(r.data && r.data.session)) return toast(t("pw_confirm_off"), true);
+      } else {
+        r = await db.auth.signInWithPassword({ email: gateMail(name), password: p.value });
+        if (r.error) return toast(/invalid/i.test(r.error.message) ? t("g_wrong") : r.error.message, true);
+      }
+    } finally { busy = false; }
+  }
+  go.onclick = submit;
+  p.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+  main.append(h("div", { class: "track" }, h("div", { class: "tcard" }, h("h2", null, "🦊 " + t("g_title")),
+    h("div", { style: "height:10px" }), h("div", { class: "tabs" }, tabReg, tabLog),
+    h("div", { style: "height:10px" }), n, h("div", { style: "height:10px" }), p, h("div", { style: "height:14px" }), go)));
+}
+db.auth.onAuthStateChange(function (ev, session) {
+  var now = !!session;
+  if (!authReady || now !== authed) { authed = now; authReady = true; render(); }
+});
+db.auth.getSession().then(function (r) {
+  if (!authReady) { authed = !!(r.data && r.data.session); authReady = true; render(); }
+});
 
 /* ========= старт ========= */
 document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang;
