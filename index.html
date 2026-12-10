@@ -731,7 +731,7 @@ function buildCheckout(box) {
       if (r.error) throw r.error;
       var row = Array.isArray(r.data) ? r.data[0] : r.data;
       var no = row.order_no, method = co.method;
-      ntfyPush("New order " + no, "Room " + co.room + " · ¥" + (cartTotal() + CFG.DELIVERY) + " · items: " + items.length);
+      ntfyPush("New order " + no, "Room " + co.room + " · ¥" + (cartTotal() + CFG.DELIVERY) + " · " + ntfyMethod(co.method) + "\n" + ntfyItemsFromCart(items));
       try { localStorage.setItem("room", co.room); } catch (e) {}
       state.cart = {}; saveCart(); try { localStorage.setItem("lastOrder", no); } catch (e) {}
       closeSheet(true); state.products = null;
@@ -793,7 +793,7 @@ function renderOrder(main, no) {
       else card.append(h("button", { class: "btn", onclick: async function () {
         var r = await db.rpc("shop_claim_paid", { p_no: no, p_method: mth });
         if (r.error) return toast(errText(r.error), true);
-        ntfyPush("Paid? " + no, "Room " + o.room + " · ¥" + o.total + " · " + mth);
+        ntfyPush("Paid? " + no, "Room " + o.room + " · ¥" + o.total + " · " + ntfyMethod(mth) + "\n" + (o.items || []).map(function (i) { return i.qty + "x " + ntfyName(i.name); }).join(", "));
         poll();
       } }, "✅ " + t("i_paid")));
     }
@@ -915,6 +915,15 @@ function shrink(file) {
     };
     im.onerror = function () { rej(new Error("image")); }; im.src = u;
   });
+}
+function ntfyName(n) { return n ? (n.ru || n.zh || n.en || n.tr || n.tk || "") : ""; }
+function ntfyMethod(m) { return m === "alipay" ? "Alipay" : m === "wechat" ? "WeChat" : (m || "—"); }
+function ntfyItemsFromCart(items) {
+  var list = state.products || [];
+  return items.map(function (i) {
+    var p = list.filter(function (x) { return x.id === i.id; })[0];
+    return i.qty + "x " + (p ? ntfyName(p.name) : "#" + i.id);
+  }).join(", ");
 }
 var QR_V = Date.now();
 function payQrUrl(m) { return db.storage.from("product-images").getPublicUrl("pay-qr/" + m + ".jpg").data.publicUrl + "?v=" + QR_V; }
