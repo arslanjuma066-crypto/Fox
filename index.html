@@ -379,6 +379,9 @@ var S = {
  gallery: ["从相册选择","Choose from gallery","Выбрать из галереи","Galeriden seç","Galereýadan saýla"],
  camera: ["拍照","Take photo","Сфотографировать","Fotoğraf çek","Surat düşür"],
  rm_photo: ["移除照片","Remove photo","Убрать фото","Fotoğrafı kaldır","Suraty aýyr"],
+ pay_qr_title: ["收款码设置","Payment QR codes","QR-коды для оплаты","Ödeme QR kodları","Töleg QR kodlary"],
+ pay_qr_hint: ["上传支付宝和微信的收款码，顾客下单后会看到。","Upload your Alipay and WeChat QR. Customers see them after ordering.","Загрузите QR Alipay и WeChat. Клиенты увидят их после заказа.","Alipay ve WeChat QR yükleyin. Müşteriler sipariş sonrası görür.","Alipay we WeChat QR ýükläň. Müşderiler sargytdan soň görýär."],
+ pay_qr_set: ["上传收款码","Upload QR","Загрузить QR","QR yükle","QR ýükle"],
  pname: ["商品名称","Name","Название","Ad","Ady"],
  pdescr: ["商品描述","Description","Описание","Açıklama","Düşündiriş"],
  price: ["价格 (¥)","Price (¥)","Цена (¥)","Fiyat (¥)","Bahasy (¥)"],
@@ -777,9 +780,15 @@ function renderOrder(main, no) {
       })));
     }
     if (unpaid && state.qr && state.qr.no === no && state.qr.manual) {
-      var mth = state.qr.manual, src = CFG.PAY_QR && CFG.PAY_QR[mth];
-      card.append(h("div", { class: "sub" }, t("pay_manual", { m: t(mth), amt: yen(o.total), no: o.order_no })),
-        src ? h("div", { class: "qr" }, h("img", { src: src, alt: t(mth), style: "width:100%;max-width:280px;border-radius:12px;background:#fff" })) : h("div", { class: "note" }, t("qr_missing")));
+      var mth = state.qr.manual, fb = CFG.PAY_QR && CFG.PAY_QR[mth];
+      var qrWrap = h("div", { class: "qr" });
+      var qrImg = h("img", { src: payQrUrl(mth), alt: t(mth), style: "width:100%;max-width:280px;border-radius:12px;background:#fff" });
+      qrImg.addEventListener("error", function () {
+        if (fb && qrImg.getAttribute("src") !== fb) qrImg.src = fb;
+        else qrWrap.replaceChildren(h("div", { class: "note" }, t("qr_missing")));
+      });
+      qrWrap.append(qrImg);
+      card.append(h("div", { class: "sub" }, t("pay_manual", { m: t(mth), amt: yen(o.total), no: o.order_no })), qrWrap);
       if (o.pay_status === "claimed") card.append(h("div", { class: "note" }, "⏳ " + t("claimed_wait")));
       else card.append(h("button", { class: "btn", onclick: async function () {
         var r = await db.rpc("shop_claim_paid", { p_no: no, p_method: mth });
@@ -907,9 +916,45 @@ function shrink(file) {
     im.onerror = function () { rej(new Error("image")); }; im.src = u;
   });
 }
+var QR_V = Date.now();
+function payQrUrl(m) { return db.storage.from("product-images").getPublicUrl("pay-qr/" + m + ".jpg").data.publicUrl + "?v=" + QR_V; }
 function imgPath(url) { var m = (url || "").match(/\/product-images\/(.+?)(\?|$)/); return m ? decodeURIComponent(m[1]) : null; }
 
+function adminQR(body) {
+  var box = h("div", { class: "acard" }, h("b", null, "💳 " + t("pay_qr_title")), h("div", { class: "hint" }, t("pay_qr_hint")), h("div", { style: "height:10px" }));
+  var row = h("div", { class: "two" });
+  ["alipay", "wechat"].forEach(function (m) {
+    var pv = h("div", { class: "pv" }), busy = false;
+    function show(src) {
+      pv.replaceChildren();
+      var im = h("img", { src: src, alt: "" });
+      im.addEventListener("error", function () { pv.replaceChildren("📷"); });
+      pv.append(im);
+    }
+    show(payQrUrl(m));
+    var btn = h("button", { class: "btn sm", type: "button", onclick: function () {
+      if (busy) return;
+      var inp = h("input", { type: "file", accept: "image/*", style: "display:none" });
+      inp.addEventListener("change", async function () {
+        if (!inp.files[0]) return;
+        busy = true; btn.disabled = true;
+        try {
+          var blob = await shrink(inp.files[0]);
+          var up = await db.storage.from("product-images").upload("pay-qr/" + m + ".jpg", blob, { contentType: "image/jpeg", cacheControl: "60", upsert: true });
+          if (up.error) throw up.error;
+          show(URL.createObjectURL(blob)); toast(t("saved"));
+        } catch (e) { toast((e && e.message) || t("err_generic"), true); }
+        busy = false; btn.disabled = false;
+      });
+      document.body.append(inp); inp.click(); setTimeout(function () { inp.remove(); }, 60000);
+    } }, "🖼 " + t("pay_qr_set"));
+    row.append(h("div", { class: "col", style: "display:grid;gap:8px;justify-items:center" }, h("b", null, t(m)), h("div", { class: "photo" }, pv), btn));
+  });
+  box.append(row); body.append(box, h("div", { style: "height:12px" }));
+}
+
 async function adminProducts(body) {
+  adminQR(body);
   body.append(h("button", { class: "btn", onclick: function () { productForm(null); } }, "＋ " + t("add_product")), h("div", { style: "height:12px" }));
   var list = h("div", null, h("div", { class: "empty" }, t("loading"))); body.append(list);
   var r = await db.from("shop_products").select("*").order("id", { ascending: false });
