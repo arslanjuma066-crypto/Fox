@@ -208,6 +208,7 @@ var CFG = {
   KEY: "sb_publishable_iZ5Tk0vOLc2gJ3o-VnmIpg_lngy4__e",   // публичный ключ (anon/publishable), его можно держать в браузере
   WECHAT_MODE: "h5",           // "h5" (телефон, обычный браузер) или "native" (QR-код). На компьютере всегда QR.
   PHONES: ["19557535679", "19588232041"],
+  PAY_QR: { alipay: "alipay.jpg", wechat: "wechat.jpg" },   // ваши QR-коды для приёма денег (файлы лежат рядом с index.html)
   NTFY: "https://ntfy.sh/fox-zakaz-98c5b8b8e2"   // тема ntfy для уведомлений о новых заказах, например "https://ntfy.sh/fox-zakaz-x7k29q" (пусто = выключено)
 };
 /* уведомление на телефон через ntfy */
@@ -340,6 +341,12 @@ var S = {
  email: ["邮箱","Email","Email","E-posta","E-poçta"],
  password: ["密码","Password","Пароль","Şifre","Parol"],
  logout: ["退出","Log out","Выйти","Çıkış","Çykmak"],
+ pay_manual: ["请用{m}扫码支付 {amt}，并在备注中填写订单号 {no}。付款后点击“我已付款”。","Scan with {m} and pay {amt}. Write order number {no} in the payment note. Then tap “I paid”.","Отсканируйте QR в {m} и оплатите {amt}. В комментарии укажите номер заказа {no}. Потом нажмите «Я оплатил(а)».","{m} ile tarayın ve {amt} ödeyin. Nota sipariş numarasını yazın: {no}. Sonra “Ödedim”e basın.","{m} bilen skanirläň we {amt} töläň. Bellige sargyt belgisini ýazyň: {no}. Soň “Tölendi” basyň."],
+ i_paid: ["我已付款","I paid","Я оплатил(а)","Ödedim","Tölendi"],
+ claimed_wait: ["已通知卖家，等待确认收款…","Seller notified, waiting for confirmation…","Продавец уведомлён, ждём подтверждения оплаты…","Satıcıya bildirildi, onay bekleniyor…","Satyja habar berildi, tassyklama garaşylýar…"],
+ confirm_pay: ["确认收款","Confirm payment","Подтвердить оплату","Ödemeyi onayla","Tölegi tassykla"],
+ claimed: ["已声明付款","Says paid","Клиент сообщил об оплате","Ödedi dedi","Tölendi diýdi"],
+ qr_missing: ["（未设置收款码）","(payment QR not set)","(QR для оплаты не добавлен)","(ödeme QR yok)","(töleg QR goýulmady)"],
  g_title: ["欢迎","Welcome","Добро пожаловать","Hoş geldiniz","Hoş geldiňiz"],
  g_reg: ["注册","Sign up","Регистрация","Kayıt ol","Hasap döret"],
  g_login: ["登录","Log in","Вход","Giriş","Giriş"],
@@ -726,19 +733,7 @@ function buildCheckout(box) {
 }
 
 /* ========= платёж (только через сервер, ключей в браузере нет) ========= */
-async function startPayment(no, method) {
-  if (method === "alipay" && IS_WECHAT) { state.qr = { no: no, hint: true }; renderOrderAgain(); return; }
-  var mode = IS_MOBILE ? CFG.WECHAT_MODE : "native";
-  var res, j;
-  try {
-    res = await fetch(CFG.URL + "/functions/v1/pay/create", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ order_no: no, method: method, wechat_mode: mode }) });
-    j = await res.json().catch(function () { return {}; });
-  } catch (e) { toast(t("err_net"), true); return; }
-  if (!res.ok || !j.type) { toast(errText({ message: j.error || "PROVIDER_ERROR" }), true); return; }
-  if (j.type === "redirect") { location.href = j.url; return; }
-  if (j.type === "qr") { state.qr = { no: no, url: j.url }; renderOrderAgain(); }
-}
+async function startPayment(no, method) { state.qr = { no: no, manual: method }; renderOrderAgain(); }
 
 /* ========= страница заказа ========= */
 function renderOrderAgain() { var m = $("#view"); if (m && /^#order=/.test(location.hash)) { m.replaceChildren(); stopTimers(); renderOrder(m, decodeURIComponent(location.hash.slice(7))); } }
@@ -770,7 +765,19 @@ function renderOrder(main, no) {
         return h("div", { class: "stp" + (i <= idx ? " done" : "") }, h("i", null, i <= idx ? "✓" : i + 1), t(k));
       })));
     }
-    if (unpaid && state.qr && state.qr.no === no) {
+    if (unpaid && state.qr && state.qr.no === no && state.qr.manual) {
+      var mth = state.qr.manual, src = CFG.PAY_QR && CFG.PAY_QR[mth];
+      card.append(h("div", { class: "sub" }, t("pay_manual", { m: t(mth), amt: yen(o.total), no: o.order_no })),
+        src ? h("div", { class: "qr" }, h("img", { src: src, alt: t(mth), style: "width:100%;max-width:280px;border-radius:12px;background:#fff" })) : h("div", { class: "note" }, t("qr_missing")));
+      if (o.pay_status === "claimed") card.append(h("div", { class: "note" }, "⏳ " + t("claimed_wait")));
+      else card.append(h("button", { class: "btn", onclick: async function () {
+        var r = await db.rpc("shop_claim_paid", { p_no: no, p_method: mth });
+        if (r.error) return toast(errText(r.error), true);
+        ntfyPush("Paid? " + no, "Room " + o.room + " · ¥" + o.total + " · " + mth);
+        poll();
+      } }, "✅ " + t("i_paid")));
+    }
+    if (unpaid && state.qr && state.qr.no === no && !state.qr.manual) {
       if (state.qr.hint) card.append(h("div", { class: "note" }, t("wx_hint"), h("div", null, h("button", { class: "btn sm sec copy", onclick: copyLink }, "🔗 " + t("copy_link")))));
       if (state.qr.url) {
         var qrBox = h("div", { class: "qr" }); card.append(h("div", { class: "sub" }, t("scan_qr")), qrBox);
@@ -1020,6 +1027,10 @@ async function adminOrders(body) {
         h("div", { style: "margin:8px 0" }, (o.items || []).map(function (i) { return h("div", null, pick(i.name), " × ", h("b", null, i.qty)); })),
         h("div", { class: "acts" }, h("span", { class: "chipst " + (o.pay_status === "paid" && o.status !== "cancelled" ? "ok" : o.status === "cancelled" ? "bad" : "") }, t("st_" + o.status)),
           refund ? h("span", { class: "chipst bad" }, t("refund_due")) : null,
+          o.pay_status === "claimed" && o.status === "pending_payment" ? h("span", { class: "chipst" }, "💬 " + t("claimed")) : null,
+          o.status === "pending_payment" ? h("button", { class: "btn sm", onclick: async function () {
+            var u = await db.from("shop_orders").update({ status: "new", pay_status: "paid" }).eq("id", o.id); if (u.error) toast(u.error.message, true); else load();
+          } }, "✅ " + t("confirm_pay")) : null,
           next ? h("button", { class: "btn sm", onclick: async function () {
             var u = await db.from("shop_orders").update({ status: next }).eq("id", o.id); if (u.error) toast(u.error.message, true); else load();
           } }, t("act_" + next)) : null,
