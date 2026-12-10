@@ -207,8 +207,14 @@ var CFG = {
   URL: "https://wnznklrgoatsclgokjne.supabase.co",
   KEY: "sb_publishable_iZ5Tk0vOLc2gJ3o-VnmIpg_lngy4__e",   // публичный ключ (anon/publishable), его можно держать в браузере
   WECHAT_MODE: "h5",           // "h5" (телефон, обычный браузер) или "native" (QR-код). На компьютере всегда QR.
-  PHONES: ["19557535679", "19588232041"]
+  PHONES: ["19557535679", "19588232041"],
+  NTFY: ""   // тема ntfy для уведомлений о новых заказах, например "https://ntfy.sh/fox-zakaz-x7k29q" (пусто = выключено)
 };
+/* уведомление на телефон через ntfy */
+function ntfyPush(title, text) {
+  if (!CFG.NTFY) return;
+  try { fetch(CFG.NTFY, { method: "POST", headers: { "Title": title, "Priority": "high", "Tags": "fox_face,shopping_cart" }, body: text }).catch(function () {}); } catch (e) {}
+}
 
 /* Загрузка supabase-js с запасными CDN (на случай, если один недоступен) */
 (function () {
@@ -705,6 +711,7 @@ function buildCheckout(box) {
       if (r.error) throw r.error;
       var row = Array.isArray(r.data) ? r.data[0] : r.data;
       var no = row.order_no, method = co.method;
+      ntfyPush("New order " + no, "Room " + co.room + " · ¥" + cartTotal() + " · items: " + items.length);
       try { localStorage.setItem("room", co.room); } catch (e) {}
       state.cart = {}; saveCart(); try { localStorage.setItem("lastOrder", no); } catch (e) {}
       closeSheet(true); state.products = null;
