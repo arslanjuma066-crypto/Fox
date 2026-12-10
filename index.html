@@ -208,6 +208,7 @@ var CFG = {
   KEY: "sb_publishable_iZ5Tk0vOLc2gJ3o-VnmIpg_lngy4__e",   // публичный ключ (anon/publishable), его можно держать в браузере
   WECHAT_MODE: "h5",           // "h5" (телефон, обычный браузер) или "native" (QR-код). На компьютере всегда QR.
   PHONES: ["19557535679", "19588232041"],
+  DELIVERY: 0.5,   // стоимость доставки, ¥
   PAY_QR: { alipay: "alipay.jpg", wechat: "wechat.jpg" },   // ваши QR-коды для приёма денег (файлы лежат рядом с index.html)
   NTFY: "https://ntfy.sh/fox-zakaz-98c5b8b8e2"   // тема ntfy для уведомлений о новых заказах, например "https://ntfy.sh/fox-zakaz-x7k29q" (пусто = выключено)
 };
@@ -347,6 +348,12 @@ var S = {
  confirm_pay: ["确认收款","Confirm payment","Подтвердить оплату","Ödemeyi onayla","Tölegi tassykla"],
  claimed: ["已声明付款","Says paid","Клиент сообщил об оплате","Ödedi dedi","Tölendi diýdi"],
  qr_missing: ["（未设置收款码）","(payment QR not set)","(QR для оплаты не добавлен)","(ödeme QR yok)","(töleg QR goýulmady)"],
+ delivery: ["配送费","Delivery","Доставка","Teslimat","Eltip bermek"],
+ eta5: ["付款确认后约5分钟送达","Arrives in about 5 minutes after payment is confirmed","Привезём примерно через 5 минут после подтверждения оплаты","Ödeme onaylandıktan yaklaşık 5 dakika sonra gelir","Töleg tassyklanandan soň takmynan 5 minutda gelýär"],
+ late_call: ["超过5分钟还没送到？请拨打：","Over 5 minutes and still no delivery? Please call:","Прошло больше 5 минут? Позвоните:","5 dakikadan fazla mı geçti? Lütfen arayın:","5 minutdan geçdi? Jaň ediň:"],
+ my_orders: ["我的订单","My orders","Мои заказы","Siparişlerim","Meniň sargytlarym"],
+ no_my: ["你还没有订单","You have no orders yet","У вас пока нет заказов","Henüz siparişiniz yok","Heniz sargydyňyz ýok"],
+ leave_wait: ["关闭，稍后查看","Close, check later","Закрыть, посмотреть позже","Kapat, sonra bak","Ýap, soň gör"],
  g_title: ["欢迎","Welcome","Добро пожаловать","Hoş geldiniz","Hoş geldiňiz"],
  g_reg: ["注册","Sign up","Регистрация","Kayıt ol","Hasap döret"],
  g_login: ["登录","Log in","Вход","Giriş","Giriş"],
@@ -522,6 +529,7 @@ function header() {
   return h("header", { class: "top" }, h("div", { class: "wrap" },
     h("div", { class: "brand", onclick: function () { location.hash = ""; }, role: "link", tabindex: "0" }, h("i", null, "🦊"), "Fox", h("small", null, t("brand_sub"))),
     h("div", { class: "sp" }), cartBtn, wrap,
+    (authed && location.hash !== "#admin") ? h("button", { class: "pill", onclick: function () { location.hash = "#orders"; } }, "📦 " + t("my_orders")) : null,
     (authed && location.hash !== "#admin") ? h("button", { class: "pill", onclick: async function () { await db.auth.signOut(); } }, t("logout")) : null));
 }
 function setLang(c) {
@@ -539,6 +547,7 @@ function render() {
   var main = h("main", { class: "wrap", id: "view" }); app.append(main);
   var hs = location.hash, m;
   if (hs === "#admin") renderAdmin(main);
+  else if (hs === "#orders" && authReady && authed) renderMyOrders(main);
   else if (!authReady) main.append(h("div", { class: "empty" }, t("loading")));
   else if (!authed) renderGate(main);
   else if ((m = hs.match(/^#order=(.+)$/))) renderOrder(main, decodeURIComponent(m[1]));
@@ -704,9 +713,10 @@ function buildCheckout(box) {
       h("div", null, h("span", null, t("room")), h("b", null, co.room || "—")),
       h("div", null, h("span", null, t("method")), h("b", null, co.method ? t(co.method) : t("not_chosen"))),
       h("div", null, h("span", null, t("pay_status")), h("span", { class: "chipst" }, t("st_pending_payment"))),
-      h("div", null, h("span", null, t("total")), h("b", { style: "color:var(--o);font-size:20px" }, yen(cartTotal()))));
+      h("div", null, h("span", null, t("delivery")), h("b", null, yen(CFG.DELIVERY))),
+      h("div", null, h("span", null, t("total")), h("b", { style: "color:var(--o);font-size:20px" }, yen(cartTotal() + CFG.DELIVERY))));
     payBtn.disabled = busy || !ok || !co.method;
-    payBtn.textContent = busy ? t("paying") : t("pay_now", { amt: yen(cartTotal()) });
+    payBtn.textContent = busy ? t("paying") : t("pay_now", { amt: yen(cartTotal() + CFG.DELIVERY) });
   }
   payBtn.addEventListener("click", async function () {
     if (!roomOk()) { err.textContent = t("room_err"); room.focus(); return; }
@@ -718,7 +728,7 @@ function buildCheckout(box) {
       if (r.error) throw r.error;
       var row = Array.isArray(r.data) ? r.data[0] : r.data;
       var no = row.order_no, method = co.method;
-      ntfyPush("New order " + no, "Room " + co.room + " · ¥" + cartTotal() + " · items: " + items.length);
+      ntfyPush("New order " + no, "Room " + co.room + " · ¥" + (cartTotal() + CFG.DELIVERY) + " · items: " + items.length);
       try { localStorage.setItem("room", co.room); } catch (e) {}
       state.cart = {}; saveCart(); try { localStorage.setItem("lastOrder", no); } catch (e) {}
       closeSheet(true); state.products = null;
@@ -747,7 +757,8 @@ function renderOrder(main, no) {
   }
   function paint(o) {
     cur = o;
-    var key = JSON.stringify(o) + state.lang + JSON.stringify(state.qr);
+    var late = o.pay_status === "paid" && o.status !== "delivered" && o.status !== "cancelled" && o.paid_at && Date.now() > new Date(o.paid_at).getTime() + 5 * 60000;
+    var key = JSON.stringify(o) + state.lang + JSON.stringify(state.qr) + late;
     if (key === last) return; last = key;
     var unpaid = o.status === "pending_payment", cancelled = o.status === "cancelled", paid = o.pay_status === "paid" && !cancelled;
     var ico = cancelled ? "🚫" : unpaid ? "⏳" : o.status === "delivered" ? "🎉" : o.status === "ready" ? "📦" : o.status === "preparing" ? "🧑‍🍳" : "✅";
@@ -792,7 +803,12 @@ function renderOrder(main, no) {
     (o.items || []).forEach(function (i) {
       card.append(h("div", { class: "line", style: "padding:7px 0" }, h("div", { class: "in" }, h("b", null, pick(i.name))), h("span", { style: "color:var(--mut)" }, yen(i.price) + " × " + i.qty)));
     });
+    card.append(h("div", { class: "line", style: "padding:7px 0" }, h("div", { class: "in" }, h("b", null, "🛵 " + t("delivery"))), h("span", { style: "color:var(--mut)" }, yen(o.delivery != null ? o.delivery : CFG.DELIVERY))));
     card.append(h("div", { class: "sum" }, h("span", null, t("total")), h("b", null, yen(o.total))));
+    if (paid && o.status !== "delivered") {
+      card.append(h("div", { class: "note" }, "🕔 " + t("eta5")));
+      if (late) card.append(h("div", { class: "note" }, "📞 " + t("late_call") + " ", CFG.PHONES.map(function (p, i) { return [i ? " · " : "", h("a", { href: "tel:" + p }, p)]; })));
+    }
     if (unpaid) {
       card.append(h("label", { class: "f" }, t("choose_pay")), h("div", { class: "pays" }, [["alipay", alipayLogo], ["wechat", wechatLogo]].map(function (m) {
         return h("button", { class: "pay " + m[0], onclick: function () { state.qr = null; startPayment(no, m[0]); } }, m[1](), t(m[0]));
@@ -800,7 +816,9 @@ function renderOrder(main, no) {
       card.append(h("div", { style: "height:10px" }), h("button", { class: "btn sec", onclick: async function () {
         var r = await db.rpc("shop_cancel_unpaid", { p_no: no }); if (r.error) return toast(errText(r.error), true); poll();
       } }, t("cancel_order")));
-    } else card.append(h("button", { class: "btn sec", onclick: function () { location.hash = ""; } }, t("back_shop")));
+    }
+    card.append(h("div", { style: "height:10px" }), h("button", { class: "btn sec", onclick: function () { location.hash = "#orders"; } }, "📦 " + t("my_orders")),
+      h("div", { style: "height:10px" }), h("button", { class: "btn sec", onclick: function () { location.hash = ""; } }, unpaid ? t("leave_wait") : t("back_shop")));
     box.replaceChildren(card);
   }
   function copyLink() {
@@ -1029,7 +1047,7 @@ async function adminOrders(body) {
           refund ? h("span", { class: "chipst bad" }, t("refund_due")) : null,
           o.pay_status === "claimed" && o.status === "pending_payment" ? h("span", { class: "chipst" }, "💬 " + t("claimed")) : null,
           o.status === "pending_payment" ? h("button", { class: "btn sm", onclick: async function () {
-            var u = await db.from("shop_orders").update({ status: "new", pay_status: "paid" }).eq("id", o.id); if (u.error) toast(u.error.message, true); else load();
+            var u = await db.from("shop_orders").update({ status: "new", pay_status: "paid", paid_at: new Date().toISOString() }).eq("id", o.id); if (u.error) toast(u.error.message, true); else load();
           } }, "✅ " + t("confirm_pay")) : null,
           next ? h("button", { class: "btn sm", onclick: async function () {
             var u = await db.from("shop_orders").update({ status: next }).eq("id", o.id); if (u.error) toast(u.error.message, true); else load();
@@ -1064,6 +1082,30 @@ async function adminStats(body) {
   (s.top || []).forEach(function (x, i) {
     body.append(h("div", { class: "line" }, h("b", { style: "width:24px;color:var(--o)" }, i + 1), h("div", { class: "in" }, h("b", null, pick(x.name))), h("span", { style: "color:var(--mut)" }, x.qty + " " + t("sold") + " · " + yen(x.sum))));
   });
+}
+
+/* ========= мои заказы (клиент видит только свои) ========= */
+async function renderMyOrders(main) {
+  main.append(h("div", { class: "sh", style: "margin-top:14px" }, h("h2", null, "📦 " + t("my_orders")),
+    h("button", { class: "pill", onclick: function () { location.hash = ""; } }, t("back_shop"))));
+  var list = h("div", null, h("div", { class: "empty" }, t("loading"))); main.append(list);
+  async function load() {
+    var r = await db.rpc("shop_my_orders");
+    if (r.error) { list.replaceChildren(h("div", { class: "empty" }, errText(r.error))); return; }
+    var rows = r.data || [];
+    list.replaceChildren();
+    if (!rows.length) { list.append(h("div", { class: "empty" }, h("div", { class: "big" }, "🧾"), t("no_my"))); return; }
+    rows.forEach(function (o) {
+      list.append(h("div", { class: "acard", style: "cursor:pointer", onclick: function () { location.hash = "#order=" + encodeURIComponent(o.order_no); } },
+        h("div", { class: "arow" }, h("span", { class: "big-room" }, o.room),
+          h("div", { class: "in" }, h("b", null, o.order_no), h("span", { class: "lbl" }, fmtTime(o.created_at))),
+          h("b", { style: "color:var(--o);font-size:20px" }, yen(o.total))),
+        h("div", { style: "margin:8px 0" }, (o.items || []).map(function (i) { return h("div", null, pick(i.name), " × ", h("b", null, i.qty)); })),
+        h("span", { class: "chipst " + (o.status === "cancelled" ? "bad" : o.pay_status === "paid" ? "ok" : "") }, t("st_" + o.status))));
+    });
+  }
+  await load();
+  state.timers.push(setInterval(load, 6000));
 }
 
 /* ========= вход / регистрация клиента (имя + пароль, сессия сохраняется) ========= */
