@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0c0c">
 <title>Fox 宿舍小卖部</title>
+<meta name="claude:search" content="A mobile dorm snack shop page with a product catalog, cart, order tracking and an admin panel. Visitors browse snacks and drinks, add them to a cart and place an order by room number. Dark theme with orange accents, available in several languages. Similar to a small campus delivery store.">
 <style>
 :root{color-scheme:dark;--bg:#0c0c0c;--card:#171717;--g:#ff7a1a;--gd:#ff9a3d;--gs:#2a1c10;--o:#ffa04a;--os:#2a1c10;--ink:#f3f3f3;--mut:#9b9b9b;--line:#2b2b2b;--r:20px;
  font-family:"PingFang SC","Microsoft YaHei","HarmonyOS Sans SC",MiSans,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
@@ -194,7 +195,7 @@ details summary{font-weight:700;cursor:pointer}
 
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -208,6 +209,7 @@ var CFG = {
   KEY: "sb_publishable_iZ5Tk0vOLc2gJ3o-VnmIpg_lngy4__e",   // публичный ключ (anon/publishable), его можно держать в браузере
   WECHAT_MODE: "h5",           // "h5" (телефон, обычный браузер) или "native" (QR-код). На компьютере всегда QR.
   PHONES: ["19557535679", "19588232041"],
+  ALIPAY_ID: "2088352439740760",   // ваш Alipay ID (16 цифр, начинается с 2088). Если заполнен, на странице оплаты появится кнопка «Открыть Alipay и оплатить»
   DELIVERY: 0.5,   // стоимость доставки, ¥
   PAY_QR: { alipay: "alipay.jpg", wechat: "wechat.jpg" },   // ваши QR-коды для приёма денег (файлы лежат рядом с index.html)
   NTFY: "https://ntfy.sh/fox-zakaz-98c5b8b8e2"   // тема ntfy для уведомлений о новых заказах, например "https://ntfy.sh/fox-zakaz-x7k29q" (пусто = выключено)
@@ -358,7 +360,7 @@ var S = {
  g_reg: ["注册","Sign up","Регистрация","Kayıt ol","Hasap döret"],
  g_login: ["登录","Log in","Вход","Giriş","Giriş"],
  g_name: ["名字","Name","Имя","Ad","Ady"],
- g_pw_short: ["密码至少6位","Password: at least 6 characters","Пароль не короче 6 символов","Şifre en az 6 karakter","Parol azyndan 6 belgi"],
+  g_pw_short: ["密码至少6位","Password: at least 6 characters","Пароль не короче 6 символов","Şifre en az 6 karakter","Parol azyndan 6 belgi"],
  g_name_bad: ["名字只能用字母和数字","Name: letters and digits only","Имя: только буквы и цифры","Ad: yalnız harf we san","Ady: diňe harp we san"],
  g_exists: ["该名字已被使用","This name is taken","Это имя уже занято","Bu ad alınmış","Bu ad eýýäm ulanylýar"],
  g_wrong: ["名字或密码错误","Wrong name or password","Неверное имя или пароль","Ad veya şifre yanlış","Ady ýa-da parol nädogry"],
@@ -381,6 +383,7 @@ var S = {
  rm_photo: ["移除照片","Remove photo","Убрать фото","Fotoğrafı kaldır","Suraty aýyr"],
  pay_qr_title: ["收款码设置","Payment QR codes","QR-коды для оплаты","Ödeme QR kodları","Töleg QR kodlary"],
  pay_qr_hint: ["上传支付宝和微信的收款码，顾客下单后会看到。","Upload your Alipay and WeChat QR. Customers see them after ordering.","Загрузите QR Alipay и WeChat. Клиенты увидят их после заказа.","Alipay ve WeChat QR yükleyin. Müşteriler sipariş sonrası görür.","Alipay we WeChat QR ýükläň. Müşderiler sargytdan soň görýär."],
+ alipay_open: ["打开支付宝付款","Open Alipay and pay","Открыть Alipay и оплатить","Alipay’i aç ve öde","Alipay-i aç we töle"],
  pay_qr_set: ["上传收款码","Upload QR","Загрузить QR","QR yükle","QR ýükle"],
  pname: ["商品名称","Name","Название","Ad","Ady"],
  pdescr: ["商品描述","Description","Описание","Açıklama","Düşündiriş"],
@@ -592,7 +595,7 @@ try {
   db.channel("shop-live").on("postgres_changes", { event: "*", schema: "public", table: "shop_products" }, function () { syncProducts(); }).subscribe();
 } catch (e) {}
 function renderStore(main) {
-  main.append(h("section", { class: "hero" }, h("h2", null, "🦊 Fox"), h("p", null, t("tagline"))));
+   main.append(h("section", { class: "hero" }, h("h2", null, "🦊 Fox"), h("p", null, t("tagline"))));
   main.append(h("input", { class: "search", type: "search", placeholder: "🔍 " + t("search"), value: state.q, oninput: function (e) { state.q = e.target.value; paintGrid(); } }));
   var cats = h("nav", { class: "cats", "aria-label": "Categories" });
   ["all"].concat(CATS).forEach(function (c) {
@@ -789,6 +792,9 @@ function renderOrder(main, no) {
       });
       qrWrap.append(qrImg);
       card.append(h("div", { class: "sub" }, t("pay_manual", { m: t(mth), amt: yen(o.total), no: o.order_no })), qrWrap);
+      if (mth === "alipay" && CFG.ALIPAY_ID) {
+        card.append(h("a", { class: "btn ora", style: "text-decoration:none;margin:6px 0", href: "alipays://platformapi/startapp?appId=09999988&actionType=toAccount&goBack=NO&userId=" + encodeURIComponent(CFG.ALIPAY_ID) + "&amount=" + Number(o.total).toFixed(2) + "&memo=" + encodeURIComponent(o.order_no) }, "🅰 " + t("alipay_open")));
+      }
       if (o.pay_status === "claimed") card.append(h("div", { class: "note" }, "⏳ " + t("claimed_wait")));
       else card.append(h("button", { class: "btn", onclick: async function () {
         var r = await db.rpc("shop_claim_paid", { p_no: no, p_method: mth });
@@ -809,8 +815,8 @@ function renderOrder(main, no) {
       h("div", null, h("span", null, t("room")), h("b", null, o.room)),
       h("div", null, h("span", null, t("method")), h("b", null, o.pay_method ? t(o.pay_method) : "—")),
       h("div", null, h("span", null, t("pay_status")), h("span", { class: "chipst " + (paid ? "ok" : cancelled ? "bad" : "") }, paid ? t("s_paid") : cancelled ? t("st_cancelled") : t("st_pending_payment")))));
-    (o.items || []).forEach(function (i) {
-      card.append(h("div", { class: "line", style: "padding:7px 0" }, h("div", { class: "in" }, h("b", null, pick(i.name))), h("span", { style: "color:var(--mut)" }, yen(i.price) + " × " + i.qty)));
+    (o.items || []).forEach(function (i) }
+                                  card.append(h("div", { class: "line", style: "padding:7px 0" }, h("div", { class: "in" }, h("b", null, pick(i.name))), h("span", { style: "color:var(--mut)" }, yen(i.price) + " × " + i.qty)));
     });
     card.append(h("div", { class: "line", style: "padding:7px 0" }, h("div", { class: "in" }, h("b", null, "🛵 " + t("delivery"))), h("span", { style: "color:var(--mut)" }, yen(o.delivery != null ? o.delivery : CFG.DELIVERY))));
     card.append(h("div", { class: "sum" }, h("span", null, t("total")), h("b", null, yen(o.total))));
@@ -1035,7 +1041,7 @@ function productForm(p) {
       h("div", { class: "two" }, h("div", null, h("label", { class: "f" }, t("price")), price), h("div", null, h("label", { class: "f" }, t("stock")), stock)),
       h("label", { class: "lg", style: "margin-top:12px" }, act, t("active")));
     var more = h("details", null, h("summary", null, t("translations")));
-    LANGS.slice(1).forEach(function (c) {
+       LANGS.slice(1).forEach(function (c) {
       more.append(h("div", { class: "lg", style: "margin-top:12px" }, flag(c), h("b", null, LNAME[c])), names[c], h("div", { style: "height:6px" }), descs[c]);
     });
     box.append(more, h("div", { style: "height:14px" }));
@@ -1218,3 +1224,4 @@ render();
 </script>
 </body>
 </html>
+   
