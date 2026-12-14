@@ -278,4 +278,242 @@ var S = {
  soldout: ["已售罄","Sold out","Нет в наличии","Tükendi","Gutardy"],
  left: ["仅剩 {n} 件","Only {n} left","Осталось {n}","Son {n} adet","{n} sany galdy"],
  cart: ["购物车","Cart","Корзина","Sepet","Sebet"],
- cart
+ cart_empty: ["购物车是空的","Your cart is empty","Корзина пуста","Sepetiniz boş","Sebediňiz boş"],
+ items: ["{n} 件商品","{n} items","Товаров: {n}","{n} ürün","{n} haryt"],
+ total: ["合计","Total","Итого","Toplam","Jemi"],
+ view_cart: ["查看购物车","View cart","Открыть корзину","Sepeti gör","Sebedi gör"],
+ checkout: ["去结算","Checkout","Оформить заказ","Ödemeye geç","Sargyt etmek"],
+ remove: ["删除","Remove","Удалить","Kaldır","Aýyr"],
+ back: ["返回","Back","Назад","Geri","Yza"],
+ room: ["房间号","Room number","Номер комнаты","Oda numarası","Otag belgisi"],
+ room_ph: ["例如 412","e.g. 412","например, 412","örn. 412","meselem, 412"],
+ room_hint: ["只需填写房间号，我们送到您的房间","Just your room number — we deliver to your room","Нужен только номер комнаты — мы доставим к двери","Sadece oda numaranız yeterli, odanıza getiririz","Diňe otag belgiňiz ýeterlik, otagyňyza eltýäris"],
+ room_err: ["请输入有效的房间号（字母、数字或-，最多10位）","Enter a valid room number (letters, digits or -, up to 10)","Введите корректный номер комнаты (буквы, цифры или -, до 10 символов)","Geçerli bir oda numarası girin (harf, rakam veya -, en çok 10)","Dogry otag belgisini giriziň (harp, san ýa-da -, iň köp 10)"],
+ choose_pay: ["选择支付方式","Choose payment method","Выберите способ оплаты","Ödeme yöntemini seçin","Töleg usulyny saýlaň"],
+ alipay: ["支付宝","Alipay","Alipay","Alipay","Alipay"],
+ wechat: ["微信支付","WeChat Pay","WeChat Pay","WeChat Pay","WeChat Pay"],
+ pay_now: ["确认并支付 {amt}","Pay {amt}","Оплатить {amt}","{amt} öde","{amt} töle"],
+ paying: ["正在打开支付…","Opening payment…","Открываем оплату…","Ödeme açılıyor…","Töleg açylýar…"],
+ pay_status: ["支付状态","Payment status","Статус оплаты","Ödeme durumu","Töleg ýagdaýy"],
+ method: ["支付方式","Method","Способ","Yöntem","Usul"],
+ not_chosen: ["未选择","Not selected","Не выбран","Seçilmedi","Saýlanmady"],
+ secure: ["支付由支付宝 / 微信官方完成，本站不保存任何支付信息","Payment is handled by Alipay / WeChat. We never store payment details.","Оплата проходит через Alipay / WeChat. Мы не храним платёжные данные.","Ödeme Alipay / WeChat üzerinden yapılır. Ödeme bilgileriniz saklanmaz.","Töleg Alipay / WeChat arkaly amala aşyrylýar. Töleg maglumatlary saklanmaýar."],
+ order_no: ["订单号","Order no.","Заказ №","Sipariş no","Sargyt №"],
+ st_pending_payment: ["待支付","Awaiting payment","Ожидает оплаты","Ödeme bekleniyor","Töleg garaşylýar"],
+ st_new: ["已支付 · 新订单","Paid · New order","Оплачен · Новый","Ödendi · Yeni sipariş","Tölendi · Täze sargyt"],
+ st_preparing: ["备货中","Preparing","Готовится","Hazırlanıyor","Taýýarlanýar"],
+ st_ready: ["待配送","Ready for delivery","Готов к доставке","Teslimata hazır","Eltmäge taýýar"],
+ st_delivered: ["已送达","Delivered","Доставлен","Teslim edildi","Eltildi"],
+ st_cancelled: ["已取消","Cancelled","Отменён","İptal edildi","Ýatyryldy"],
+ s_paid: ["已付款","Paid","Оплата","Ödendi","Tölendi"],
+ s_prep: ["备货","Preparing","Сборка","Hazırlık","Taýýarlyk"],
+ s_ready: ["待配送","Ready","Готов","Hazır","Taýýar"],
+ s_deliv: ["送达","Delivered","Доставка","Teslim","Eltildi"],
+ track_title: ["订单跟踪","Order tracking","Отслеживание заказа","Sipariş takibi","Sargydy yzarlamak"],
+ confirming: ["付款成功后本页会自动更新","This page updates automatically once payment is confirmed","Страница обновится сама после подтверждения оплаты","Ödeme onaylanınca sayfa otomatik güncellenir","Töleg tassyklanansoň sahypa awtomatiki täzelenýär"],
+ paid_ok: ["付款成功，正在为您备货","Payment confirmed — we are on it","Оплата подтверждена — собираем заказ","Ödeme onaylandı, siparişiniz hazırlanıyor","Töleg tassyklandy, sargydyňyz taýýarlanýar"],
+ time_left: ["请在 {t} 内完成支付","Please pay within {t}","Оплатите в течение {t}","{t} içinde ödeme yapın","{t} içinde töläň"],
+ pay_again: ["重新支付","Pay again","Оплатить снова","Tekrar öde","Ýene töle"],
+ cancel_order: ["取消订单","Cancel order","Отменить заказ","Siparişi iptal et","Sargydy ýatyr"],
+ back_shop: ["继续购物","Back to shop","Вернуться в магазин","Alışverişe dön","Dükana dolan"],
+ scan_qr: ["请用微信扫描二维码支付","Scan with WeChat to pay","Отсканируйте QR в WeChat","Ödemek için WeChat ile tarayın","Tölemek üçin WeChat bilen skanirläň"],
+ wx_hint: ["微信内无法打开支付宝。请点击右上角“…”，选择“在浏览器打开”，再支付。","Alipay can't open inside WeChat. Tap “…” at the top right, choose “Open in browser”, then pay.","Alipay не открывается внутри WeChat. Нажмите «…» вверху справа → «Открыть в браузере», затем оплатите.","Alipay WeChat içinde açılmaz. Sağ üstte “…” → “Tarayıcıda aç”, sonra ödeyin.","Alipay WeChat içinde açylmaýar. Ýokarky sagdaky “…” → “Brauzerde aç”, soň töläň."],
+ copy_link: ["复制订单链接","Copy order link","Скопировать ссылку на заказ","Sipariş bağlantısını kopyala","Sargyt salgysyny göçür"],
+ copied: ["已复制","Copied","Скопировано","Kopyalandı","Göçürildi"],
+ contact: ["联系电话","Contact","Контакты","İletişim","Habarlaşmak"],
+ err_stock: ["部分商品库存不足，已为您更新库存","Some items are out of stock; stock has been updated.","Некоторых товаров не хватает; остатки обновлены.","Bazı ürünlerin stoğu yetersiz; stok güncellendi.","Käbir harytlar ýeterlik däl; galyndy täzelendi."],
+ err_net: ["网络错误，请重试","Network error, please try again","Ошибка сети, попробуйте ещё раз","Ağ hatası, tekrar deneyin","Tor ýalňyşlygy, gaýtadan synanyşyň"],
+ err_pay: ["无法发起支付，请稍后重试","Could not start payment. Please try again.","Не удалось начать оплату. Повторите позже.","Ödeme başlatılamadı. Lütfen tekrar deneyin.","Töleg başlanmady. Soňrak synanyşyň."],
+ err_expired: ["订单已超时，请重新下单","Order expired. Please place a new order.","Время заказа истекло. Оформите новый.","Sipariş süresi doldu. Yeni sipariş verin.","Sargydyň wagty gutardy. Täze sargyt ediň."],
+ err_closed: ["订单已关闭","This order is closed","Заказ закрыт","Bu sipariş kapatıldı","Bu sargyt ýapyldy"],
+ already_paid: ["该订单已支付","This order is already paid","Заказ уже оплачен","Bu sipariş zaten ödendi","Bu sargyt eýýäm tölenipdir"],
+ err_generic: ["出错了，请重试","Something went wrong","Что-то пошло не так","Bir hata oluştu","Ýalňyşlyk ýüze çykdy"],
+ not_found: ["未找到该订单","Order not found","Заказ не найден","Sipariş bulunamadı","Sargyt tapylmady"],
+ loading: ["加载中…","Loading…","Загрузка…","Yükleniyor…","Ýüklenýär…"],
+ empty_shop: ["暂无商品","No products yet","Товаров пока нет","Henüz ürün yok","Entek haryt ýok"],
+ /* admin */
+ adm_title: ["管理后台","Admin","Админка","Yönetim","Admin"],
+ login: ["登录","Log in","Войти","Giriş","Girmek"],
+ username: ["用户名","Username","Имя пользователя","Kullanıcı adı","Ulanyjy ady"],
+ create_pw: ["首次使用：创建密码","First time: create password","Первый вход: создать пароль","İlk kullanım: şifre oluştur","Ilkinji gezek: parol döret"],
+ pw_short: ["密码至少8位","Password must be at least 8 characters","Пароль не короче 8 символов","Şifre en az 8 karakter olmalı","Parol azyndan 8 belgi bolmaly"],
+ pw_taken: ["该管理员账号已创建，请直接登录","Admin account already exists — just log in","Админ уже создан — просто войдите","Yönetici zaten oluşturulmuş, giriş yapın","Admin eýýäm döredilen, diňe giriň"],
+ pw_confirm_off: ["Supabase 需要关闭“Confirm email”（见说明）","Turn off “Confirm email” in Supabase (see instructions)","В Supabase нужно выключить «Confirm email» (см. инструкцию)","Supabase’de “Confirm email” kapatılmalı","Supabase-de “Confirm email” öçüriň"],
+ email: ["邮箱","Email","Email","E-posta","E-poçta"],
+ password: ["密码","Password","Пароль","Şifre","Parol"],
+ logout: ["退出","Log out","Выйти","Çıkış","Çykmak"],
+ pay_manual: ["请用{m}扫码支付 {amt}，并在备注中填写订单号 {no}。付款后点击“我已付款”。","Scan with {m} and pay {amt}. Write order number {no} in the payment note. Then tap “I paid”.","Отсканируйте QR в {m} и оплатите {amt}. В комментарии укажите номер заказа {no}. Потом нажмите «Я оплатил(а)».","{m} ile tarayın ve {amt} ödeyin. Nota sipariş numarasını yazın: {no}. Sonra “Ödedim”e basın.","{m} bilen skanirläň we {amt} töläň. Bellige sargyt belgisini ýazyň: {no}. Soň “Tölendi” basyň."],
+ i_paid: ["我已付款","I paid","Я оплатил(а)","Ödedim","Tölendi"],
+ claimed_wait: ["已通知卖家，等待确认收款…","Seller notified, waiting for confirmation…","Продавец уведомлён, ждём подтверждения оплаты…","Satıcıya bildirildi, onay bekleniyor…","Satyja habar berildi, tassyklama garaşylýar…"],
+ confirm_pay: ["确认收款","Confirm payment","Подтвердить оплату","Ödemeyi onayla","Tölegi tassykla"],
+ claimed: ["已声明付款","Says paid","Клиент сообщил об оплате","Ödedi dedi","Tölendi diýdi"],
+ qr_missing: ["（未设置收款码）","(payment QR not set)","(QR для оплаты не добавлен)","(ödeme QR yok)","(töleg QR goýulmady)"],
+ delivery: ["配送费","Delivery","Доставка","Teslimat","Eltip bermek"],
+ eta5: ["付款确认后约5分钟送达","Arrives in about 5 minutes after payment is confirmed","Привезём примерно через 5 минут после подтверждения оплаты","Ödeme onaylandıktan yaklaşık 5 dakika sonra gelir","Töleg tassyklanandan soň takmynan 5 minutda gelýär"],
+ late_call: ["超过5分钟还没送到？请拨打：","Over 5 minutes and still no delivery? Please call:","Прошло больше 5 минут? Позвоните:","5 dakikadan fazla mı geçti? Lütfen arayın:","5 minutdan geçdi? Jaň ediň:"],
+ my_orders: ["我的订单","My orders","Мои заказы","Siparişlerim","Meniň sargytlarym"],
+ no_my: ["你还没有订单","You have no orders yet","У вас пока нет заказов","Henüz siparişiniz yok","Heniz sargydyňyz ýok"],
+ leave_wait: ["关闭，稍后查看","Close, check later","Закрыть, посмотреть позже","Kapat, sonra bak","Ýap, soň gör"],
+ g_title: ["欢迎","Welcome","Добро пожаловать","Hoş geldiniz","Hoş geldiňiz"],
+ g_reg: ["注册","Sign up","Регистрация","Kayıt ol","Hasap döret"],
+ g_login: ["登录","Log in","Вход","Giriş","Giriş"],
+ g_name: ["名字","Name","Имя","Ad","Ady"],
+ g_pw_short: ["密码至少6位","Password: at least 6 characters","Пароль не короче 6 символов","Şifre en az 6 karakter","Parol azyndan 6 belgi"],
+ g_name_bad: ["名字只能用字母和数字","Name: letters and digits only","Имя: только буквы и цифры","Ad: yalnız harf we san","Ady: diňe harp we san"],
+ g_exists: ["该名字已被使用","This name is taken","Это имя уже занято","Bu ad alınmış","Bu ad eýýäm ulanylýar"],
+ g_wrong: ["名字或密码错误","Wrong name or password","Неверное имя или пароль","Ad veya şifre yanlış","Ady ýa-da parol nädogry"],
+ chg_pw: ["修改密码","Change password","Сменить пароль","Şifre değiştir","Paroly üýtget"],
+ new_pw: ["新密码","New password","Новый пароль","Yeni şifre","Täze parol"],
+ pw_done: ["密码已修改","Password changed","Пароль изменён","Şifre değiştirildi","Parol üýtgedildi"],
+ save: ["保存","Save","Сохранить","Kaydet","Ýatda sakla"],
+ no_access: ["此账号没有管理员权限","This account is not an admin","У этого аккаунта нет прав администратора","Bu hesap yönetici değil","Bu hasabyň admin hukugy ýok"],
+ tab_products: ["商品","Products","Товары","Ürünler","Harytlar"],
+ tab_orders: ["订单","Orders","Заказы","Siparişler","Sargytlar"],
+ tab_stats: ["统计","Stats","Статистика","İstatistik","Statistika"],
+ add_product: ["添加商品","Add product","Добавить товар","Ürün ekle","Haryt goş"],
+ edit: ["编辑","Edit","Изменить","Düzenle","Üýtget"],
+ del: ["删除","Delete","Удалить","Sil","Poz"],
+ save: ["保存","Save","Сохранить","Kaydet","Ýatda sakla"],
+ cancel: ["取消","Cancel","Отмена","İptal","Ýatyr"],
+ photo: ["商品照片","Photo","Фото","Fotoğraf","Surat"],
+ gallery: ["从相册选择","Choose from gallery","Выбрать из галереи","Galeriden seç","Galereýadan saýla"],
+ camera: ["拍照","Take photo","Сфотографировать","Fotoğraf çek","Surat düşür"],
+ rm_photo: ["移除照片","Remove photo","Убрать фото","Fotoğrafı kaldır","Suraty aýyr"],
+ pay_qr_title: ["收款码设置","Payment QR codes","QR-коды для оплаты","Ödeme QR kodları","Töleg QR kodlary"],
+ pay_qr_hint: ["上传支付宝和微信的收款码，顾客下单后会看到。","Upload your Alipay and WeChat QR. Customers see them after ordering.","Загрузите QR Alipay и WeChat. Клиенты увидят их после заказа.","Alipay ve WeChat QR yükleyin. Müşteriler sipariş sonrası görür.","Alipay we WeChat QR ýükläň. Müşderiler sargytdan soň görýär."],
+ pay_qr_set: ["上传收款码","Upload QR","Загрузить QR","QR yükle","QR ýükle"],
+ pname: ["商品名称","Name","Название","Ad","Ady"],
+ pdescr: ["商品描述","Description","Описание","Açıklama","Düşündiriş"],
+ price: ["价格 (¥)","Price (¥)","Цена (¥)","Fiyat (¥)","Bahasy (¥)"],
+ stock: ["库存","Stock","Остаток","Stok","Galyndy"],
+ category: ["分类","Category","Категория","Kategori","Kategoriýa"],
+ active: ["上架销售","Visible in shop","Показывать в магазине","Mağazada göster","Dükanda görkez"],
+ translations: ["各语言名称和描述（可选）","Names & descriptions per language (optional)","Названия и описания по языкам (необязательно)","Dillere göre ad ve açıklama (isteğe bağlı)","Dillere görä at we düşündiriş (hökmany däl)"],
+ confirm_delete: ["确定删除此商品？","Delete this product?","Удалить этот товар?","Bu ürün silinsin mi?","Bu haryt pozulsynmy?"],
+ saved: ["已保存","Saved","Сохранено","Kaydedildi","Ýatda saklandy"],
+ uploading: ["正在上传…","Uploading…","Загрузка…","Yükleniyor…","Ýüklenýär…"],
+ name_req: ["请至少填写一个名称","Enter at least one name","Введите хотя бы одно название","En az bir ad girin","Azyndan bir at giriziň"],
+ price_req: ["请填写正确的价格和库存","Enter a valid price and stock","Укажите корректные цену и остаток","Geçerli fiyat ve stok girin","Dogry baha we galyndy giriziň"],
+ f_open: ["进行中","Active","Активные","Aktif","Işjeň"],
+ f_unpaid: ["未支付","Unpaid","Неоплаченные","Ödenmemiş","Tölenmedik"],
+ act_preparing: ["开始备货","Start preparing","Начать готовить","Hazırlamaya başla","Taýýarlamaga başla"],
+ act_ready: ["备货完成","Mark ready","Готов к доставке","Hazır olarak işaretle","Taýýar diýip bellä"],
+ act_delivered: ["确认送达","Mark delivered","Отметить доставленным","Teslim edildi olarak işaretle","Eltildi diýip bellä"],
+ cancel_paid_warn: ["取消已支付的订单后，需要您在支付宝/微信商户后台手动退款。继续？","After cancelling a paid order you must refund it manually in the Alipay / WeChat merchant portal. Continue?","После отмены оплаченного заказа возврат нужно сделать вручную в кабинете Alipay / WeChat. Продолжить?","Ödenmiş siparişi iptal ederseniz Alipay / WeChat panelinden elle iade yapmalısınız. Devam?","Tölenen sargydy ýatyrsaňyz, Alipay / WeChat panelinde el bilen yzyna töleg etmeli. Dowam etmelimi?"],
+ refund_due: ["需手动退款","Refund manually","Нужен возврат","Elle iade gerekli","El bilen yzyna töleg"],
+ no_orders: ["暂无订单","No orders","Заказов нет","Sipariş yok","Sargyt ýok"],
+ rev_total: ["累计收入","Total revenue","Общая выручка","Toplam gelir","Jemi girdeji"],
+ rev_today: ["今日收入","Today","Сегодня","Bugün","Şu gün"],
+ orders_paid: ["已付订单","Paid orders","Оплаченных заказов","Ödenen sipariş","Tölenen sargyt"],
+ orders_open: ["待处理","To process","В работе","İşlemde","Işde"],
+ last14: ["近14天销售额 (¥)","Sales, last 14 days (¥)","Продажи за 14 дней (¥)","Son 14 gün satış (¥)","Soňky 14 gün satuw (¥)"],
+ top: ["热销商品","Top products","Популярные товары","Çok satanlar","Iň köp satylanlar"],
+ sold: ["已售","sold","продано","satıldı","satyldy"],
+ new_paid: ["新的已付订单！","New paid order!","Новый оплаченный заказ!","Yeni ödenmiş sipariş!","Täze tölenen sargyt!"]
+};
+var CATS = ["drinks", "chips", "noodles", "candy", "biscuits", "other"];
+var CAT_ICO = { drinks: "🥤", chips: "🍟", noodles: "🍜", candy: "🍬", biscuits: "🍪", other: "🍿" };
+
+var state = { lang: "zh", products: null, cat: "all", q: "", cart: {}, sheet: null, checkout: { room: "", method: null }, timers: [], qr: null, user: null };
+try { var sl = localStorage.getItem("lang"); if (LANGS.indexOf(sl) >= 0) state.lang = sl; } catch (e) {}
+try { state.cart = JSON.parse(localStorage.getItem("cart") || "{}") || {}; } catch (e) { state.cart = {}; }
+try { var sr = localStorage.getItem("room"); if (sr && /^[0-9A-Za-z-]{1,10}$/.test(sr)) state.checkout.room = sr; } catch (e) {}
+function LI() { return LANGS.indexOf(state.lang); }
+function t(k, v) {
+  var s = (S[k] || [k])[LI()] || S[k][1] || k;
+  if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]);
+  return s;
+}
+var IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent);
+var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent);
+
+/* ========= утилиты ========= */
+function $(s, r) { return (r || document).querySelector(s); }
+function h(tag, a) {
+  var e = document.createElement(tag), kids = Array.prototype.slice.call(arguments, 2);
+  a = a || {};
+  for (var k in a) {
+    var v = a[k];
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+    else if (["value", "checked", "disabled", "selected", "hidden"].indexOf(k) >= 0) e[k] = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  (function add(list) {
+    list.forEach(function (c) {
+      if (Array.isArray(c)) return add(c);
+      if (c == null || c === false) return;
+      e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+  })(kids);
+  return e;
+}
+function yen(n) { n = Number(n); return "¥" + (Number.isInteger(n) ? n : n.toFixed(2)); }
+function pick(obj) {
+  if (!obj) return "";
+  return obj[state.lang] || obj.zh || obj.en || obj.ru || obj.tr || obj.tk || "";
+}
+function toast(msg, bad) {
+  var el = $("#toast"); el.textContent = msg; el.className = "on" + (bad ? " bad" : "");
+  clearTimeout(toast.t); toast.t = setTimeout(function () { el.className = ""; }, 2800);
+}
+function fmtTime(x) {
+  try { return new Date(x).toLocaleString(LOCALE[state.lang], { hour12: false, timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+  catch (e) { return new Date(x).toLocaleString(); }
+}
+function errText(e) {
+  var m = (e && (e.message || e.error)) || "";
+  if (/^OUT_OF_STOCK|PRODUCT_GONE/.test(m)) return t("err_stock");
+  if (/ROOM_INVALID/.test(m)) return t("room_err");
+  if (/CART_EMPTY/.test(m)) return t("cart_empty");
+  if (/ORDER_EXPIRED/.test(m)) return t("err_expired");
+  if (/ORDER_CLOSED/.test(m)) return t("err_closed");
+  if (/ALREADY_PAID/.test(m)) return t("already_paid");
+  if (/PROVIDER_ERROR|BAD_METHOD/.test(m)) return t("err_pay");
+  if (/fetch|network|Failed/i.test(m)) return t("err_net");
+  return t("err_generic");
+}
+function stopTimers() { state.timers.forEach(clearInterval); state.timers = []; }
+
+/* ========= логотипы оплаты (упрощённые, замените на официальные файлы из кабинетов платёжных систем) ========= */
+function alipayLogo() {
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 52 52"); s.setAttribute("class", "logo");
+  s.innerHTML = '<rect width="52" height="52" rx="13" fill="#1677ff"/><text x="26" y="37" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="PingFang SC,Microsoft YaHei,sans-serif">支</text>';
+  return s;
+}
+function wechatLogo() {
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 52 52"); s.setAttribute("class", "logo");
+  s.innerHTML = '<rect width="52" height="52" rx="13" fill="#07c160"/><ellipse cx="22" cy="23" rx="11" ry="9.2" fill="#fff"/><ellipse cx="33" cy="31" rx="9" ry="7.5" fill="#fff" stroke="#07c160" stroke-width="2"/><circle cx="18.5" cy="21" r="1.4" fill="#07c160"/><circle cx="25.5" cy="21" r="1.4" fill="#07c160"/><circle cx="30" cy="30" r="1.2" fill="#07c160"/><circle cx="36" cy="30" r="1.2" fill="#07c160"/>';
+  return s;
+}
+
+/* ========= корзина ========= */
+function saveCart() { try { localStorage.setItem("cart", JSON.stringify(state.cart)); } catch (e) {} }
+function prodById(id) { return (state.products || []).filter(function (p) { return p.id === id; })[0]; }
+function cartCount() { var n = 0; for (var k in state.cart) n += state.cart[k]; return n; }
+function cartTotal() {
+  var s = 0; for (var k in state.cart) { var p = prodById(+k); if (p) s += Number(p.price) * state.cart[k]; }
+  return Math.round(s * 100) / 100;
+}
+function setQty(id, q) {
+  var p = prodById(id); if (!p) return;
+  q = Math.max(0, Math.min(q, p.stock, 20));
+  if (q === 0) delete state.cart[id]; else state.cart[id] = q;
+  saveCart(); paintAll();
+}
+function pruneCart() {
+  for (var k in state.cart) {
+    var p = prodById(+k);
+    if (!p || p.stock < 1) delete state.cart[k]; else state.cart[k] = Math.min(state.cart[k], p.stock, 20);
+  }
+  saveCart();
+}
+var painters = [];
+function paintAll() { painters.forEach(function (f) { f(); }); paintBar(); if (state.sheet && state.sheet.live) rebuildSheet(); }
+
+/* ========= шапка ========= */
+function header() {
+  var menuOpen = false, wrap = h("div", { class: "langwrap" });
